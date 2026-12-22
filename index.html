@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskPulse Pro — 5-Brain AI Agent, Nora Live &amp; Crypto Trader</title>
+  <meta name="theme-color" content="#059669" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #060a13;
+      color: #f1f5f9;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .ambient-bg {
+      background-color: #060a13;
+      background-image:
+        radial-gradient(at 15% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+        radial-gradient(at 85% 5%, rgba(6, 182, 212, 0.11) 0px, transparent 45%),
+        radial-gradient(at 50% 90%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      backdrop-filter: blur(12px);
+    }
+    .scroll-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+    .scroll-thin::-webkit-scrollbar-track { background: #0f172a; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .scroll-thin::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .tab-panel { animation: panelIn 0.2s ease-out; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Nora Live Orb */
+    @keyframes orbIdle {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 32px rgba(16, 185, 129, 0.28), 0 0 64px rgba(6, 182, 212, 0.14); }
+      50% { transform: scale(1.04); box-shadow: 0 0 46px rgba(16, 185, 129, 0.42), 0 0 88px rgba(59, 130, 246, 0.22); }
+    }
+    @keyframes orbListen {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(6, 182, 212, 0.55), 0 0 84px rgba(16, 185, 129, 0.3); }
+      50% { transform: scale(1.1); box-shadow: 0 0 68px rgba(6, 182, 212, 0.8), 0 0 110px rgba(16, 185, 129, 0.4); }
+    }
+    @keyframes orbSpeak {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 48px rgba(168, 85, 247, 0.55), 0 0 90px rgba(236, 72, 153, 0.3); }
+      25% { transform: scale(1.12); }
+      50% { transform: scale(0.95); }
+      75% { transform: scale(1.08); }
+    }
+    @keyframes orbRing {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    .nora-orb-idle { animation: orbIdle 3.8s ease-in-out infinite; }
+    .nora-orb-listen { animation: orbListen 1.4s ease-in-out infinite; }
+    .nora-orb-speak { animation: orbSpeak 0.9s ease-in-out infinite; }
+    .nora-ring { animation: orbRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .typing-dot {
+      width: 6px; height: 6px; border-radius: 999px; background: #10b981;
+      display: inline-block; animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col text-slate-100">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500 text-slate-950 flex items-center justify-center font-black text-sm shadow-lg shadow-emerald-500/20">TP</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-white text-base sm:text-lg leading-none">TaskPulse Pro</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">5-Brain + Nora</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-tight mt-0.5">AI Agent • Live Call • Crypto Desk</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button data-tab="agent" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-emerald-500 text-slate-950">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Agent &amp; Nora
+        </button>
+        <button data-tab="brains" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>5-Brain Router
+        </button>
+        <button data-tab="crypto" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+          <i data-lucide="candlestick-chart" class="w-3.5 h-3.5"></i>Crypto Trader
+        </button>
+        <button data-tab="autopilot" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>Tasks &amp; Autopilot
+        </button>
+        <button data-tab="studio" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>Builder &amp; Replies
+        </button>
+        <button data-tab="deploy" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i>Keys &amp; Deploy
+        </button>
+      </nav>
+
+      <!-- Live Status & Kill Switch -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="marketStatusBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-medium text-slate-300">
+          <span id="marketDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="headerBtcPrice">BTC $—</span>
+        </div>
+        <button id="headerKillBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 flex items-center gap-1.5 transition" title="Pause all autonomous crypto trades &amp; rules">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+          <span id="headerKillLabel">Pause All</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Horizontal Tab Bar -->
+    <div class="lg:hidden border-t border-slate-800/80 bg-slate-950/90 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1 px-3 py-2 min-w-max">
+        <button data-tab="agent" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-emerald-500 text-slate-950">Agent &amp; Nora</button>
+        <button data-tab="brains" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 bg-slate-900">5-Brain</button>
+        <button data-tab="crypto" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 bg-slate-900">Crypto</button>
+        <button data-tab="autopilot" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 bg-slate-900">Autopilot</button>
+        <button data-tab="studio" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 bg-slate-900">Studio</button>
+        <button data-tab="deploy" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 text-slate-300 bg-slate-900">Keys &amp; Deploy</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <!-- ================= TAB 1: AGENT CHAT + NORA LIVE CALL ================= -->
+    <section id="tab-agent" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <!-- Chat Column (8 cols on XL) -->
+      <div class="xl:col-span-8 glass-card rounded-2xl flex flex-col min-h-[610px] max-h-[780px] overflow-hidden">
+        <!-- Chat Topbar -->
+        <div class="px-4 py-3 border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-2 bg-slate-900/60">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Brain:</span>
+            <div id="brainPills" class="flex items-center gap-1 flex-wrap"></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="latencyBadge" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-emerald-300 border border-slate-700">Ready</span>
+            <button id="clearChatBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3 h-3"></i>Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Agent Prompts -->
+        <div class="px-4 py-2 border-b border-slate-800/60 bg-slate-950/40 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] text-slate-500 shrink-0 font-medium">Agent Commands:</span>
+          <button type="button" data-quick="Buy $250 of BTC" class="quick-prompt shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/25 transition">Buy $250 of BTC</button>
+          <button type="button" data-quick="Show my crypto portfolio and PnL" class="quick-prompt shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/25 transition">Portfolio &amp; PnL</button>
+          <button type="button" data-quick="Analyze BTC, ETH, and SOL right now" class="quick-prompt shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 border border-violet-500/25 transition">Analyze Market</button>
+          <button type="button" data-quick="Add task: Review risk limits before live trading" class="quick-prompt shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 transition">+ Risk Task</button>
+          <button type="button" data-quick="Set alert BTC > 105000" class="quick-prompt shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Alert BTC &gt; 105k</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto scroll-thin p-4 space-y-3"></div>
+
+        <!-- Streaming / Input Footer -->
+        <form id="chatForm" class="p-3 border-t border-slate-800/90 bg-slate-900/75">
+          <div class="flex items-end gap-2">
+            <button id="voiceInputBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center justify-center transition" title="Voice input (Speech-to-Text)">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+            <textarea id="chatInput" rows="1" placeholder="Ask Gemini Brain anything, or command trades like 'Buy $200 of ETH'..." class="flex-1 resize-none max-h-32 bg-slate-950 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none"></textarea>
+            <button id="stopStreamBtn" type="button" class="hidden shrink-0 px-3 h-10 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-semibold items-center gap-1.5 transition">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i>Stop
+            </button>
+            <button id="sendChatBtn" type="submit" class="shrink-0 px-4 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-sm flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition">
+              <i data-lucide="send" class="w-4 h-4"></i><span class="hidden sm:inline">Send</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between mt-2 px-1 text-[11px] text-slate-500">
+            <span id="chatModeHint">Default: <strong class="text-emerald-400">Gemini Brain</strong> (fast SSE streaming + auto Helium offline fallback)</span>
+            <span id="tradeModePill" class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-medium">Paper Trading Mode</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Nora Live Call Column (4 cols on XL) -->
+      <div class="xl:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold text-white">Nora Live Call</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/35">Nuance Labs</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Full-duplex Nuplex real-time voice &amp; video AI</p>
+            </div>
+            <span id="noraCallStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Standby</span>
+          </div>
+
+          <!-- Nora Animated Orb / Video Slot -->
+          <div class="relative flex flex-col items-center justify-center py-7">
+            <div id="noraRing" class="hidden absolute w-36 h-36 rounded-full border-2 border-cyan-400/50 nora-ring"></div>
+            <div id="noraOrb" class="relative w-32 h-32 rounded-full bg-gradient-to-br from-emerald-500 via-cyan-500 to-purple-600 flex items-center justify-center nora-orb-idle border border-white/20 overflow-hidden">
+              <video id="noraLocalVideo" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+              <div id="noraOrbInner" class="flex flex-col items-center justify-center text-center">
+                <i data-lucide="waves" class="w-8 h-8 text-white drop-shadow"></i>
+                <span class="text-[10px] font-bold tracking-widest uppercase text-white/90 mt-1">NORA</span>
+              </div>
+            </div>
+            <div class="mt-4 text-center">
+              <div id="noraTimer" class="font-mono text-xl font-bold text-white tracking-wider">00:00</div>
+              <div id="noraStateText" class="text-xs text-slate-400 mt-0.5">Ready for face-to-face live call</div>
+            </div>
+          </div>
+
+          <!-- Nora Mode & Consent -->
+          <div class="space-y-2.5 bg-slate-950/60 border border-slate-800 rounded-xl p-3">
+            <label class="flex items-center justify-between text-xs text-slate-300">
+              <span>Call Engine</span>
+              <select id="noraEngineMode" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white outline-none">
+                <option value="nuance">Nuance Labs API (Nora / Nuplex)</option>
+                <option value="voice-preview">Gemini Fast Voice Preview (Browser)</option>
+              </select>
+            </label>
+            <label class="flex items-center justify-between text-xs text-slate-300">
+              <span>Persona ID</span>
+              <input id="noraPersonaInput" type="text" value="nora" class="w-28 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-right text-white outline-none" />
+            </label>
+            <label class="flex items-start gap-2 text-[11px] text-slate-400 cursor-pointer pt-1">
+              <input id="noraConsentCheck" type="checkbox" class="mt-0.5 accent-emerald-500 rounded" />
+              <span>I consent to mic/camera streaming and understand Nuance Labs may process audio/video biometrics per their privacy policy.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Nora Controls -->
+        <div class="space-y-2.5">
+          <div class="grid grid-cols-3 gap-2">
+            <button id="noraStartBtn" type="button" class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/15 transition">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>Start Nora Call
+            </button>
+            <button id="noraEndBtn" type="button" disabled class="py-2.5 rounded-xl bg-rose-500/20 disabled:opacity-40 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-bold text-xs flex items-center justify-center gap-1 transition">
+              <i data-lucide="phone-off" class="w-4 h-4"></i>End
+            </button>
+          </div>
+          <div class="flex items-center gap-2 px-1">
+            <span id="noraMicStatusDot" class="w-2 h-2 rounded-full bg-slate-600 shrink-0"></span>
+            <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="noraMicLevelBar" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-75"></div>
+            </div>
+            <span id="noraMicStatusLabel" class="text-[10px] font-mono text-slate-400 shrink-0">Mic off</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="noraMuteBtn" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 flex items-center justify-center gap-1 transition">
+              <i data-lucide="mic" class="w-3.5 h-3.5"></i><span>Mic On</span>
+            </button>
+            <button id="noraCamBtn" type="button" class="py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 flex items-center justify-center gap-1 transition">
+              <i data-lucide="video-off" class="w-3.5 h-3.5"></i><span>Cam Off</span>
+            </button>
+            <button id="noraTestVoiceBtn" type="button" class="py-2 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-xs text-purple-200 flex items-center justify-center gap-1 transition">
+              <i data-lucide="audio-waveform" class="w-3.5 h-3.5"></i><span>Speak</span>
+            </button>
+          </div>
+          <div id="noraTranscript" class="h-28 overflow-y-auto scroll-thin bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 text-[11px] space-y-1.5 text-slate-300">
+            <div class="text-slate-500 italic">Live call transcript will appear here. Add your <code class="text-purple-300">/api/nuance-token</code> URL in Keys &amp; Deploy for real Nuplex video rooms.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: 5-BRAIN ROUTER ================= -->
+    <section id="tab-brains" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-white">5-Brain AI Router &amp; Orchestrator</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Switch brains instantaneously or let Gemini Brain drive fast streaming responses with Helium Brain offline failover.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-2 text-xs bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 cursor-pointer">
+            <input id="autoFallbackToggle" type="checkbox" checked class="accent-emerald-500" />
+            <span>Auto-fallback to Helium Brain</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="brainsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+
+      <!-- Nora Live Architecture Card -->
+      <div class="glass-card rounded-2xl p-5 border-purple-500/30">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/35">LIVE CALL BRAIN</span>
+              <h3 class="text-base font-bold text-white">Nora Brain by Nuance Labs (Nuplex Full-Duplex API)</h3>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Server-to-client token exchange using <code class="text-cyan-300">https://api.nuancelabs.ai</code>: your backend exchanges master key <code class="text-amber-300">nk_...</code> via <code class="text-emerald-300">POST /session-tokens</code> for a short-lived <code class="text-emerald-300">st_...</code> token, keeping credentials off the client browser.</p>
+          </div>
+          <button type="button" data-goto-tab="deploy" class="px-3 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-500/40 text-xs font-semibold transition">View Proxy Code</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: CRYPTO AI TRADER ================= -->
+    <section id="tab-crypto" class="tab-panel hidden space-y-5">
+      <!-- Top Metrics Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wide">Total Equity</div>
+          <div id="metricEquity" class="text-2xl font-black text-white mt-1">$25,000.00</div>
+          <div id="metricPnl" class="text-xs font-semibold text-emerald-400 mt-0.5">+$0.00 (0.00%)</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wide">Available Cash</div>
+          <div id="metricCash" class="text-2xl font-black text-white mt-1">$25,000.00</div>
+          <div class="text-xs text-slate-400 mt-0.5">USD Buying Power</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wide">Open Positions</div>
+          <div id="metricPositions" class="text-2xl font-black text-white mt-1">0</div>
+          <div id="metricOrdersCount" class="text-xs text-slate-400 mt-0.5">0 executed trades</div>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="text-[11px] font-medium text-slate-400 uppercase tracking-wide">Execution Mode</div>
+          <select id="tradingModeSelect" class="mt-1.5 w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-emerald-300 outline-none">
+            <option value="paper">Paper Trading (Sandbox)</option>
+            <option value="live-proxy">Live Exchange Proxy (API)</option>
+          </select>
+          <div id="marketSourceLabel" class="text-[11px] text-slate-400 mt-1">Feed: Loading...</div>
+        </div>
+      </div>
+
+      <!-- Market Ticker Strip -->
+      <div id="cryptoTickerStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+      <!-- Chart + Order Ticket -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 id="chartAssetTitle" class="text-lg font-bold text-white">Bitcoin (BTC / USD)</h3>
+                <span id="chartAssetPrice" class="text-base font-mono font-bold text-emerald-400">$—</span>
+                <span id="chartAssetChange" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">0.00%</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Live CoinGecko spot price + intraday curve</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="refreshRatesBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh
+              </button>
+              <button id="aiAnalyzePairBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Ask Gemini Agent
+              </button>
+            </div>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="cryptoChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Trade Ticket -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Agent Trade Ticket</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Market</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+              <button id="sideBuyBtn" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">BUY</button>
+              <button id="sideSellBtn" type="button" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">SELL</button>
+            </div>
+
+            <label class="block">
+              <span class="text-[11px] text-slate-400 font-medium">Asset Pair</span>
+              <select id="tradeSymbolSelect" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500"></select>
+            </label>
+
+            <label class="block">
+              <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+                <span>Order Size (USD)</span>
+                <span id="tradeEstQty" class="font-mono text-emerald-300">≈ 0.0000 BTC</span>
+              </div>
+              <input id="tradeUsdInput" type="number" min="1" step="10" value="500" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white outline-none focus:border-emerald-500" />
+            </label>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-pct="0.1" class="pct-btn py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">10%</button>
+              <button type="button" data-pct="0.25" class="pct-btn py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">25%</button>
+              <button type="button" data-pct="0.5" class="pct-btn py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">50%</button>
+              <button type="button" data-pct="1" class="pct-btn py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200">MAX</button>
+            </div>
+
+            <!-- Risk Guardrails -->
+            <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Max Order Guardrail</span>
+                <input id="maxOrderInput" type="number" value="5000" min="50" class="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-right font-mono text-white outline-none" />
+              </div>
+              <label class="flex items-center justify-between text-[11px] text-slate-400 cursor-pointer">
+                <span>Require Confirm Modal</span>
+                <input id="confirmTradeToggle" type="checkbox" checked class="accent-emerald-500" />
+              </label>
+            </div>
+          </div>
+
+          <button id="submitTradeBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition">
+            Execute BUY Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Positions & Order History -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-5 overflow-hidden">
+          <h3 class="text-sm font-bold text-white mb-3">Open Positions</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="pb-2">Asset</th>
+                  <th class="pb-2 text-right">Qty</th>
+                  <th class="pb-2 text-right">Avg Entry</th>
+                  <th class="pb-2 text-right">Unrealized PnL</th>
+                  <th class="pb-2 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="positionsTableBody" class="divide-y divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white">Executed Trade History</h3>
+            <button id="resetPaperBtn" type="button" class="text-[11px] text-slate-400 hover:text-rose-300 transition">Reset Paper Account</button>
+          </div>
+          <div id="tradeHistoryList" class="max-h-56 overflow-y-auto scroll-thin space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: TASKS & AUTOPILOT ================= -->
+    <section id="tab-autopilot" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Tasks -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white">Agent Task Queue</h2>
+          <span id="taskCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0 active</span>
+        </div>
+        <form id="taskForm" class="flex gap-2">
+          <input id="taskInput" type="text" placeholder="Add a task (or ask Agent Chat to add one)..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Add</button>
+        </form>
+        <ul id="taskList" class="space-y-2 max-h-96 overflow-y-auto scroll-thin"></ul>
+      </div>
+
+      <!-- Price Alerts & Autopilot -->
+      <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-white">Crypto Price Alerts &amp; Autopilot</h2>
+          <span id="autopilotStatusPill" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">Running</span>
+        </div>
+        <form id="alertForm" class="grid grid-cols-12 gap-2">
+          <select id="alertSymbol" class="col-span-4 bg-slate-950 border border-slate-700 rounded-xl px-2 py-2 text-xs text-white outline-none"></select>
+          <select id="alertDir" class="col-span-3 bg-slate-950 border border-slate-700 rounded-xl px-2 py-2 text-xs text-white outline-none">
+            <option value="above">Above &gt;</option>
+            <option value="below">Below &lt;</option>
+          </select>
+          <input id="alertPrice" type="number" step="0.01" placeholder="Price USD" class="col-span-3 bg-slate-950 border border-slate-700 rounded-xl px-2 py-2 text-xs text-white outline-none" />
+          <button type="submit" class="col-span-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs rounded-xl transition">Set</button>
+        </form>
+        <div id="alertList" class="space-y-2 max-h-48 overflow-y-auto scroll-thin"></div>
+        <div class="border-t border-slate-800 pt-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Execution &amp; Audit Log</h3>
+          <div id="auditLogList" class="max-h-40 overflow-y-auto scroll-thin space-y-1.5 text-[11px] font-mono text-slate-400"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: WEBSITE BUILDER, AI AGENT BUILDER & AUTO-REPLY ================= -->
+    <section id="tab-studio" class="tab-panel hidden space-y-5">
+      <!-- Sub-header -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-white">Website Builder, AI Agent Builder &amp; Auto-Reply</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Generate live websites, deploy custom AI agents, moderate auto-replies, and commit approved items to <code class="text-emerald-300">donblue01/Taskpulse</code>.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="studioCommitModeratedBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="git-commit-horizontal" class="w-3.5 h-3.5"></i>Save Moderated to Repo
+          </button>
+          <button id="studioDownloadModeratedBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>Export JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Website Builder + Live Preview -->
+      <div class="glass-card rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4 text-cyan-400"></i>AI Website Builder</h3>
+            <div class="flex gap-1">
+              <button type="button" data-tpl="crypto" class="tpl-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-white">Crypto</button>
+              <button type="button" data-tpl="booking" class="tpl-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-300">Booking</button>
+              <button type="button" data-tpl="bio" class="tpl-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-300">Link Bio</button>
+            </div>
+          </div>
+          <input id="builderTitle" type="text" value="TaskPulse AI Desk" placeholder="Website Title" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-500" />
+          <input id="builderSubtitle" type="text" value="5-Brain Agent • Nora Live • Crypto Automation" placeholder="Tagline / Subtitle" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-cyan-500" />
+          <textarea id="builderPrompt" rows="2" placeholder="Describe extra sections or CTA (e.g., pricing cards, newsletter signup, WhatsApp button)..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-cyan-500"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="builderTheme" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
+              <option value="emerald">Emerald Cyber Dark</option>
+              <option value="purple">Nora Purple Glass</option>
+              <option value="amber">Gold Trading Desk</option>
+              <option value="light">Clean Daylight SaaS</option>
+            </select>
+            <input id="builderCtaText" type="text" value="Launch Live Agent" placeholder="CTA Button Label" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white outline-none" />
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="generateWebsiteBtn" type="button" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold text-xs transition">Build Live Website</button>
+            <button id="downloadWebsiteBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition">Download .html</button>
+            <button id="saveWebsiteRepoBtn" type="button" class="px-3 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 text-xs font-semibold transition">Save to Repo</button>
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Live Interactive Preview (<span id="builderFileName" class="font-mono text-cyan-300">generated-site.html</span>)</span>
+            <button id="copyWebsiteHtmlBtn" type="button" class="text-emerald-300 hover:underline font-medium">Copy HTML</button>
+          </div>
+          <div id="builderPreview" class="rounded-2xl border border-slate-700/80 bg-slate-950 overflow-hidden h-72 relative">
+            <iframe id="websitePreviewFrame" title="Generated Website Preview" class="w-full h-full border-0 bg-slate-950"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Agent Builder -->
+      <div class="glass-card rounded-2xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="bot" class="w-4 h-4 text-emerald-400"></i>Custom AI Agent Builder</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="agentNameInput" type="text" placeholder="Agent Name (e.g. Crypto Scout)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <select id="agentBrainSelect" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              <option value="gemini">Gemini Brain (Fast)</option>
+              <option value="helium">Helium Brain (Offline)</option>
+              <option value="grok">Grok Brain (xAI)</option>
+              <option value="openai">OpenAI Brain</option>
+              <option value="chatgpt">ChatGPT Brain</option>
+            </select>
+          </div>
+          <textarea id="agentSystemPrompt" rows="3" placeholder="System Instructions (e.g. You monitor BTC/SOL, reply concisely to clients, and flag high-priority leads for approval.)" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-emerald-500"></textarea>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="agentToolCrypto" type="checkbox" checked class="accent-emerald-500" />Crypto Trading</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="agentToolAutoReply" type="checkbox" checked class="accent-emerald-500" />Auto-Reply</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="agentToolTasks" type="checkbox" checked class="accent-emerald-500" />Tasks</label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="agentToolNora" type="checkbox" class="accent-purple-500" />Nora Live Voice</label>
+          </div>
+          <div class="flex gap-2">
+            <button id="createAgentBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Save &amp; Deploy Agent</button>
+            <button id="exportAgentsBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">Save Agents to Repo</button>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Deployed Custom Agents</span>
+            <span id="customAgentCount" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300">0 agents</span>
+          </div>
+          <div id="customAgentsList" class="space-y-2 max-h-56 overflow-y-auto scroll-thin"></div>
+        </div>
+      </div>
+
+      <!-- Auto-Reply Engine & Moderation Queue -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Drafter & Simulator -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="message-square-reply" class="w-4 h-4 text-emerald-400"></i>Auto-Reply Engine</h3>
+            <label class="flex items-center gap-2 text-[11px] font-semibold cursor-pointer bg-slate-950 border border-slate-700 px-2.5 py-1 rounded-full">
+              <input id="autoReplyToggle" type="checkbox" checked class="accent-emerald-500" />
+              <span id="autoReplyStateText" class="text-emerald-300">Auto-Queue ON</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="replySender" type="text" placeholder="Contact / Sender (e.g. Alex)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <select id="replyChannel" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="SMS">SMS</option>
+              <option value="Email">Email</option>
+            </select>
+          </div>
+          <textarea id="replyIncoming" rows="2" placeholder="Simulate or paste an incoming message (e.g., 'Hey, what is the BTC price and are you free tomorrow?')" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white outline-none focus:border-emerald-500"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <select id="replyTone" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
+              <option value="Concise &amp; Direct">Concise &amp; Direct</option>
+              <option value="Warm &amp; Friendly">Warm &amp; Friendly</option>
+              <option value="Executive / Formal">Executive / Formal</option>
+            </select>
+            <button id="draftReplyBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Generate &amp; Queue</button>
+            <button id="copyReplyBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition">Copy</button>
+          </div>
+          <textarea id="replyOutput" rows="3" readonly placeholder="Latest drafted auto-reply appears here..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2.5 text-xs text-emerald-100 outline-none"></textarea>
+
+          <!-- Auto-Reply Rules -->
+          <div class="border-t border-slate-800 pt-3 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Keyword Auto-Reply Rules</div>
+            <form id="replyRuleForm" class="grid grid-cols-12 gap-1.5">
+              <input id="ruleKeywordInput" type="text" placeholder="Keyword (e.g. price)" class="col-span-4 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white outline-none" />
+              <input id="ruleResponseInput" type="text" placeholder="Auto-reply template..." class="col-span-6 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white outline-none" />
+              <button type="submit" class="col-span-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-[11px] rounded-lg">Add</button>
+            </form>
+            <div id="replyRulesList" class="space-y-1.5 max-h-28 overflow-y-auto scroll-thin text-[11px]"></div>
+          </div>
+        </div>
+
+        <!-- Moderation Approval Queue -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i>Moderation &amp; Approval Queue</h3>
+              <p class="text-[11px] text-slate-400">Approve, edit, or reject auto-replies before sending or committing to your repository.</p>
+            </div>
+            <span id="modQueueCount" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-semibold">0 pending</span>
+          </div>
+          <div id="moderationQueueList" class="flex-1 space-y-2.5 max-h-96 overflow-y-auto scroll-thin"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 6: KEYS & DEPLOY PROXIES ================= -->
+    <section id="tab-deploy" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">API Keys &amp; Serverless Proxy Endpoints</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Keys saved here remain only in your browser (<code class="text-emerald-300">localStorage</code>). For production GitHub Pages / Vercel / Netlify deployments, keep master keys (<code class="text-amber-300">nk_...</code>, exchange API secrets) strictly on your server proxy.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-emerald-300">Gemini Brain API Key</span>
+            <input id="keyGemini" type="password" placeholder="AIza..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+            <span class="text-[10px] text-slate-500">Fast SSE streaming via gemini-2.5-flash</span>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-sky-300">OpenAI / ChatGPT API Key</span>
+            <input id="keyOpenAI" type="password" placeholder="sk-..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-sky-500" />
+            <span class="text-[10px] text-slate-500">Used by both OpenAI &amp; ChatGPT brains</span>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-orange-300">Grok Brain API Key (xAI)</span>
+            <input id="keyGrok" type="password" placeholder="xai-..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-orange-500" />
+            <span class="text-[10px] text-slate-500">Endpoint: api.x.ai/v1/chat/completions</span>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-purple-300">Nuance Token Proxy URL (Nora Live)</span>
+            <input id="urlNuanceProxy" type="url" placeholder="https://your-app.vercel.app/api/nuance-token" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-purple-500" />
+            <span class="text-[10px] text-slate-500">Never put nk_... directly in frontend JS</span>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-xs font-semibold text-amber-300">Live Crypto Exchange Proxy URL</span>
+            <input id="urlCryptoProxy" type="url" placeholder="https://your-app.vercel.app/api/crypto-trade" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-amber-500" />
+            <span class="text-[10px] text-slate-500">Signs Binance / Coinbase / Kraken orders server-side</span>
+          </label>
+          <div class="flex items-end gap-2">
+            <button id="saveKeysBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Save Keys Locally</button>
+            <button id="clearKeysBtn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 font-semibold text-xs transition">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GitHub Repository Sync (Save Moderated Items & Code) -->
+      <div class="glass-card rounded-2xl p-5 space-y-4 border-emerald-500/35">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="github" class="w-4 h-4 text-emerald-400"></i>Save Moderated Content &amp; Code to GitHub Repo</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Commits approved auto-replies, custom AI agents, and generated websites directly via GitHub REST API (<code class="text-emerald-300">PUT /repos/{owner}/{repo}/contents/{path}</code>). Your token stays locally in this browser only.</p>
+          </div>
+          <span id="ghSyncStatus" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Not connected</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <label class="block space-y-1">
+            <span class="text-[11px] font-semibold text-slate-300">Owner / Repo</span>
+            <input id="ghRepoInput" type="text" value="donblue01/Taskpulse" placeholder="owner/repo" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none focus:border-emerald-500" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-semibold text-slate-300">Branch</span>
+            <input id="ghBranchInput" type="text" value="main" placeholder="main" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none focus:border-emerald-500" />
+          </label>
+          <label class="block space-y-1 lg:col-span-2">
+            <span class="text-[11px] font-semibold text-emerald-300">GitHub Fine-Grained Token (Contents: Read &amp; Write)</span>
+            <input id="ghTokenInput" type="password" placeholder="github_pat_..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="ghSaveSettingsBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">Save GitHub Settings</button>
+          <button id="ghPushModeratedBtn" type="button" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-semibold text-xs transition">Commit moderated/auto-replies.json</button>
+          <button id="ghPushAgentsBtn" type="button" class="px-4 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 font-semibold text-xs transition">Commit agents/custom-agents.json</button>
+          <button id="ghPushWebsiteBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-semibold text-xs transition">Commit sites/latest-site.html</button>
+        </div>
+      </div>
+
+      <!-- Ready-to-Deploy Backend Proxy Snippets -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-purple-300">api/nuance-token.js (Vercel / Netlify)</h3>
+              <p class="text-[11px] text-slate-400">Mints short-lived <code class="text-emerald-300">st_...</code> token for Nora Live Call</p>
+            </div>
+            <button type="button" data-copy-target="snippetNuance" class="copy-snippet-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white">Copy</button>
+          </div>
+          <pre id="snippetNuance" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 overflow-x-auto scroll-thin">// POST /api/nuance-token
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { persona_id = 'nora', end_user_id = 'taskpulse-user' } = req.body || {};
+  const r = await fetch('https://api.nuancelabs.ai/session-tokens', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${process.env.NUANCE_API_KEY}`, // nk_...
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      end_user_id,
+      personality: {
+        persona_id,
+        system_prompt: 'You are Nora, the live TaskPulse Pro AI trading &amp; productivity assistant. Be concise, crisp, and accurate.'
+      }
+    })
+  });
+  const data = await r.json();
+  res.status(r.status).json(data); // returns { token: "st_...", expires_at }
+}</pre>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-amber-300">api/crypto-trade.js (Live Exchange Proxy)</h3>
+              <p class="text-[11px] text-slate-400">Executes verified orders without exposing exchange secrets</p>
+            </div>
+            <button type="button" data-copy-target="snippetCrypto" class="copy-snippet-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white">Copy</button>
+          </div>
+          <pre id="snippetCrypto" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 overflow-x-auto scroll-thin">// POST /api/crypto-trade
+import crypto from 'crypto';
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { symbol, side, usdAmount, maxOrderUsd = 5000 } = req.body || {};
+  if (!symbol || !['BUY', 'SELL'].includes(side)) {
+    return res.status(400).json({ error: 'Invalid order parameters' });
+  }
+  if (Number(usdAmount) &gt; Number(maxOrderUsd)) {
+    return res.status(403).json({ error: 'Blocked by max order risk guardrail' });
+  }
+  // Connect your exchange SDK (Coinbase Advanced / Binance / Kraken) using process.env secrets
+  // Example: sign request with HMAC-SHA256 and submit MARKET order
+  const orderId = 'LIVE-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+  res.status(200).json({ ok: true, mode: 'live-proxy', orderId, symbol, side, usdAmount });
+}</pre>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3 lg:col-span-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-emerald-300">api/auto-reply.js (24/7 SMS / WhatsApp / Email Webhook)</h3>
+              <p class="text-[11px] text-slate-400">Runs the same Gemini + Helium auto-reply logic server-side when your browser is closed</p>
+            </div>
+            <button type="button" data-copy-target="snippetAutoReply" class="copy-snippet-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white">Copy</button>
+          </div>
+          <pre id="snippetAutoReply" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300 overflow-x-auto scroll-thin">// POST /api/auto-reply
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+  const { from = 'Unknown', message = '', channel = 'WhatsApp' } = req.body || {};
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(200).json({ reply: `Thanks ${from}, received your ${channel} message. We will follow up shortly.`, moderated: true });
+  }
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ text: `Draft a concise, safe ${channel} auto-reply to ${from}: "${message}"` }] }]
+    })
+  });
+  const data = await r.json();
+  const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Thanks for reaching out!';
+  res.status(200).json({ from, channel, reply, moderated: false, timestamp: new Date().toISOString() });
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-Page Confirm Modal (No native confirm/alert) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-5 space-y-4 border-emerald-500/40 shadow-2xl">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-white">Confirm Trade Order</h3>
+          <p id="confirmSubtitle" class="text-xs text-slate-400">Review details before execution</p>
+        </div>
+      </div>
+      <div id="confirmBody" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5 text-slate-200"></div>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950">Confirm Execute</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-50 space-y-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'taskpulse_pro_v5_state';
+
+      const BRAINS = [
+        {
+          id: 'gemini',
+          name: 'Gemini Brain',
+          badge: 'Fastest Chat',
+          model: 'gemini-2.5-flash',
+          color: 'emerald',
+          desc: 'Default chatting AI with low-latency SSE streaming, structured crypto analysis, and agentic tool calling.',
+          keyField: 'gemini',
+          endpoint: 'generativelanguage.googleapis.com'
+        },
+        {
+          id: 'helium',
+          name: 'Helium Brain',
+          badge: 'Offline / 0ms',
+          model: 'helium-local-v3',
+          color: 'cyan',
+          desc: 'Built-in deterministic local engine. Executes trade commands, alerts, math, tasks, and fallback replies with zero latency.',
+          keyField: null,
+          endpoint: 'On-device sandbox'
+        },
+        {
+          id: 'grok',
+          name: 'Grok Brain',
+          badge: 'xAI Realtime',
+          model: 'grok-3-mini',
+          color: 'orange',
+          desc: 'Direct xAI Grok connector for contrarian market reasoning, rapid news synthesis, and sharp technical takes.',
+          keyField: 'grok',
+          endpoint: 'api.x.ai/v1/chat/completions'
+        },
+        {
+          id: 'openai',
+          name: 'OpenAI Brain',
+          badge: 'GPT-4.1',
+          model: 'gpt-4.1-mini',
+          color: 'sky',
+          desc: 'OpenAI Chat Completions engine tuned for structured JSON extraction, coding workflows, and trading strategy logic.',
+          keyField: 'openai',
+          endpoint: 'api.openai.com/v1/chat/completions'
+        },
+        {
+          id: 'chatgpt',
+          name: 'ChatGPT Brain',
+          badge: 'Conversational',
+          model: 'gpt-4o',
+          color: 'indigo',
+          desc: 'Dedicated ChatGPT conversational profile for brainstorming, explanations, and natural back-and-forth planning.',
+          keyField: 'openai',
+          endpoint: 'api.openai.com/v1/chat/completions'
+        }
+      ];
+
+      const ASSETS = [
+        { symbol: 'BTC', name: 'Bitcoin', geckoId: 'bitcoin', fallback: 94250, change24h: 2.14 },
+        { symbol: 'ETH', name: 'Ethereum', geckoId: 'ethereum', fallback: 3320, change24h: 1.48 },
+        { symbol: 'SOL', name: 'Solana', geckoId: 'solana', fallback: 186.4, change24h: 4.32 },
+        { symbol: 'XRP', name: 'XRP', geckoId: 'ripple', fallback: 2.28, change24h: -0.65 },
+        { symbol: 'DOGE', name: 'Dogecoin', geckoId: 'dogecoin', fallback: 0.342, change24h: 3.12 },
+        { symbol: 'ADA', name: 'Cardano', geckoId: 'cardano', fallback: 0.895, change24h: 0.94 }
+      ];
+
+      const defaultState = {
+        activeTab: 'agent',
+        activeBrain: 'gemini',
+        autoFallback: true,
+        pausedAll: false,
+        tradingMode: 'paper',
+        selectedSymbol: 'BTC',
+        tradeSide: 'BUY',
+        paperCash: 25000,
+        startingEquity: 25000,
+        positions: {},
+        orders: [],
+        alerts: [
+          { id: 'al-1', symbol: 'BTC', dir: 'above', price: 100000, active: true },
+          { id: 'al-2', symbol: 'SOL', dir: 'below', price: 165, active: true }
+        ],
+        tasks: [
+          { id: 't-1', text: 'Add Gemini API key for live SSE streaming chat', done: false },
+          { id: 't-2', text: 'Configure /api/nuance-token proxy for Nora Live Call', done: false },
+          { id: 't-3', text: 'Test BTC paper trade from AI Agent chat', done: false }
+        ],
+        messages: [
+          {
+            id: 'm-welcome',
+            role: 'assistant',
+            brain: 'gemini',
+            latency: 18,
+            text: "Welcome to the upgraded **TaskPulse Pro 5-Brain Workspace**.\n\nI'm running on **Gemini Brain** (with instant Helium Brain offline fallback) and connected to your **Crypto Trading Agent** and **Nora Live Call** panel.\n\nTry a live command like:\n• `Buy $500 of BTC`\n• `Check SOL price`\n• `Show my crypto portfolio`\n• `Set alert ETH > 3600`"
+          }
+        ],
+        keys: {
+          gemini: '',
+          openai: '',
+          grok: '',
+          nuanceProxy: '',
+          cryptoProxy: ''
+        },
+        autoReplyEnabled: true,
+        customAgents: [
+          { id: 'ag-1', name: 'Crypto Scout', brain: 'gemini', tools: ['Crypto Trading', 'Tasks'], prompt: 'Monitor BTC, ETH, and SOL 24h momentum and flag clear risk levels.', created: 'Built-in' }
+        ],
+        replyRules: [
+          { id: 'rr-1', keyword: 'price', response: 'BTC is currently live on our TaskPulse Desk. Let me know which pair you want a quote on!' },
+          { id: 'rr-2', keyword: 'meeting', response: 'Thanks for checking in — I can confirm availability shortly.' }
+        ],
+        moderationQueue: [
+          { id: 'mq-1', sender: 'Alex', channel: 'WhatsApp', incoming: 'Hey, what is the latest BTC outlook?', reply: 'Hi Alex! BTC is holding steady right now — I will send you a full TaskPulse brief shortly.', status: 'pending', time: 'Just now' }
+        ],
+        generatedSiteHtml: '',
+        github: { repo: 'donblue01/Taskpulse', branch: 'main', token: '' },
+        auditLog: []
+      };
+
+      let state = loadState();
+      let prices = {};
+      let priceHistory = {};
+      let chartInstance = null;
+      let abortController = null;
+      let noraTimerId = null;
+      let noraSeconds = 0;
+      let noraActive = false;
+      let noraMuted = false;
+      let noraCamStream = null;
+      let noraMicStream = null;
+      let noraAudioCtx = null;
+      let noraAnalyser = null;
+      let noraMeterRaf = null;
+      let noraSpeechRec = null;
+      let noraConversationId = null;
+      let noraSessionToken = null;
+      let noraPollAbort = null;
+      let speechRec = null;
+      let pendingConfirmAction = null;
+
+      ASSETS.forEach(a => {
+        prices[a.symbol] = { usd: a.fallback, change24h: a.change24h };
+        priceHistory[a.symbol] = buildSeedSeries(a.fallback);
+      });
+
+      function buildSeedSeries(base) {
+        const pts = [];
+        let v = base * 0.985;
+        for (let i = 0; i < 24; i++) {
+          const step = (Math.sin(i * 0.55) * 0.004 + (i / 24) * 0.0008 + ((i % 3) - 1) * 0.0018);
+          v = Math.max(base * 0.92, v * (1 + step));
+          pts.push(Number(v.toFixed(base < 1 ? 4 : 2)));
+        }
+        pts[pts.length - 1] = base;
+        return pts;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, defaultState, parsed, {
+            keys: Object.assign({}, defaultState.keys, parsed.keys || {}),
+            github: Object.assign({}, defaultState.github, parsed.github || {})
+          });
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* sandbox storage fallback */ }
+      }
+
+      function addAudit(msg) {
+        const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        state.auditLog.unshift(`[${ts}] ${msg}`);
+        if (state.auditLog.length > 60) state.auditLog.pop();
+        renderAudit();
+        saveState();
+      }
+
+      function toast(msg, type = 'info') {
+        const el = document.createElement('div');
+        const colors = {
+          info: 'bg-slate-900 border-slate-700 text-slate-100',
+          success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+          warn: 'bg-amber-950/95 border-amber-500/50 text-amber-200',
+          error: 'bg-rose-950/95 border-rose-500/50 text-rose-200'
+        };
+        el.className = `pointer-events-auto border rounded-xl px-3.5 py-2.5 text-xs font-medium shadow-xl backdrop-blur transition ${colors[type] || colors.info}`;
+        el.textContent = msg;
+        document.getElementById('toastStack').appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3200);
+      }
+
+      function fmtUsd(n) {
+        const num = Number(n || 0);
+        const digits = Math.abs(num) > 0 && Math.abs(num) < 1 ? 4 : 2;
+        return '$' + num.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderMarkdownLite(str) {
+        let html = escapeHtml(str);
+        html = html.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 text-[12px]">$1</code>');
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+        html = html.replace(/\n/g, '<br>');
+        return html;
+      }
+
+      function safeCopy(text, label = 'Copied') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(label, 'success')).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(label, 'success'); } catch (e) { toast('Copy failed', 'error'); }
+        ta.remove();
+      }
+
+      function showConfirm({ title, subtitle, rows, onConfirm }) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmSubtitle').textContent = subtitle;
+        document.getElementById('confirmBody').innerHTML = rows.map(r =>
+          `<div class="flex justify-between gap-3"><span class="text-slate-400">${escapeHtml(r[0])}</span><span class="font-mono font-semibold text-white text-right">${escapeHtml(r[1])}</span></div>`
+        ).join('');
+        pendingConfirmAction = onConfirm;
+        document.getElementById('confirmModal').classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        pendingConfirmAction = null;
+        document.getElementById('confirmModal').classList.add('hidden');
+      }
+
+      // ================= NAVIGATION =================
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const target = document.getElementById('tab-' + tabId);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.classList.toggle('bg-emerald-500', isActive);
+          btn.classList.toggle('text-slate-950', isActive);
+          btn.classList.toggle('text-slate-300', !isActive);
+          if (btn.closest('.lg\\:hidden')) {
+            btn.classList.toggle('bg-slate-900', !isActive);
+          }
+        });
+
+        if (tabId === 'crypto') {
+          renderCryptoUI();
+          setTimeout(() => renderChart(), 50);
+        }
+        saveState();
+      }
+
+      // ================= BRAINS RENDER =================
+      function renderBrainPills() {
+        const wrap = document.getElementById('brainPills');
+        wrap.innerHTML = BRAINS.map(b => {
+          const active = state.activeBrain === b.id;
+          return `<button type="button" data-select-brain="${b.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition border ${
+            active
+              ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-sm shadow-emerald-500/30'
+              : 'bg-slate-800/80 text-slate-300 border-slate-700 hover:text-white hover:bg-slate-700'
+          }">${b.name.replace(' Brain', '')}</button>`;
+        }).join('');
+
+        wrap.querySelectorAll('[data-select-brain]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeBrain = btn.dataset.selectBrain;
+            renderBrainPills();
+            renderBrainsGrid();
+            const b = BRAINS.find(x => x.id === state.activeBrain);
+            document.getElementById('chatModeHint').innerHTML = `Active: <strong class="text-emerald-400">${escapeHtml(b.name)}</strong> (${escapeHtml(b.model)})${state.autoFallback ? ' • auto Helium fallback' : ''}`;
+            toast(`Switched to ${b.name}`, 'info');
+            saveState();
+          });
+        });
+      }
+
+      function renderBrainsGrid() {
+        const grid = document.getElementById('brainsGrid');
+        grid.innerHTML = BRAINS.map(b => {
+          const active = state.activeBrain === b.id;
+          const hasKey = !b.keyField || Boolean(state.keys[b.keyField]);
+          return `
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border ${active ? 'border-emerald-500/60 shadow-lg shadow-emerald-500/10' : 'border-slate-800'}">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-base font-bold text-white">${escapeHtml(b.name)}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${hasKey ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border border-amber-500/30'}">${hasKey ? escapeHtml(b.badge) : 'Key Needed'}</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(b.desc)}</p>
+                <div class="text-[11px] font-mono text-slate-500 pt-1">${escapeHtml(b.model)} • ${escapeHtml(b.endpoint)}</div>
+              </div>
+              <button type="button" data-activate-brain="${b.id}" class="w-full py-2 rounded-xl text-xs font-bold transition ${
+                active ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
+              }">${active ? 'Active Default Brain' : 'Set as Active Brain'}</button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-activate-brain]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeBrain = btn.dataset.activateBrain;
+            renderBrainPills();
+            renderBrainsGrid();
+            saveState();
+            toast(`Default chat brain set to ${BRAINS.find(x => x.id === state.activeBrain).name}`, 'success');
+          });
+        });
+      }
+
+      // ================= CRYPTO LIVE DATA =================
+      async function fetchLivePrices() {
+        const dot = document.getElementById('marketDot');
+        const label = document.getElementById('marketSourceLabel');
+        try {
+          const ids = ASSETS.map(a => a.geckoId).join(',');
+          const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          ASSETS.forEach(a => {
+            if (data[a.geckoId] && data[a.geckoId].usd) {
+              const p = Number(data[a.geckoId].usd);
+              const ch = Number(data[a.geckoId].usd_24h_change || 0);
+              prices[a.symbol] = { usd: p, change24h: ch };
+              const arr = priceHistory[a.symbol];
+              if (arr && arr.length) { arr.push(p); if (arr.length > 30) arr.shift(); }
+            }
+          });
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          label.textContent = 'Feed: Live CoinGecko';
+        } catch (err) {
+          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          label.textContent = 'Feed: Snapshot Fallback';
+        }
+        document.getElementById('headerBtcPrice').textContent = `BTC ${fmtUsd(prices.BTC.usd)}`;
+        checkPriceAlerts();
+        renderCryptoUI();
+        if (chartInstance) updateChartData();
+      }
+
+      function computePortfolio() {
+        let positionsValue = 0;
+        let openCount = 0;
+        Object.keys(state.positions).forEach(sym => {
+          const pos = state.positions[sym];
+          if (pos && pos.qty > 1e-8) {
+            openCount++;
+            positionsValue += pos.qty * (prices[sym]?.usd || pos.avgEntry);
+          }
+        });
+        const equity = state.paperCash + positionsValue;
+        const pnl = equity - state.startingEquity;
+        const pnlPct = state.startingEquity ? (pnl / state.startingEquity) * 100 : 0;
+        return { positionsValue, openCount, equity, pnl, pnlPct };
+      }
+
+      function renderCryptoUI() {
+        const pf = computePortfolio();
+        document.getElementById('metricEquity').textContent = fmtUsd(pf.equity);
+        const pnlEl = document.getElementById('metricPnl');
+        pnlEl.textContent = `${pf.pnl >= 0 ? '+' : ''}${fmtUsd(pf.pnl)} (${pf.pnlPct >= 0 ? '+' : ''}${pf.pnlPct.toFixed(2)}%)`;
+        pnlEl.className = `text-xs font-semibold mt-0.5 ${pf.pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        document.getElementById('metricCash').textContent = fmtUsd(state.paperCash);
+        document.getElementById('metricPositions').textContent = String(pf.openCount);
+        document.getElementById('metricOrdersCount').textContent = `${state.orders.length} executed trades`;
+
+        document.getElementById('tradeModePill').textContent = state.tradingMode === 'paper' ? 'Paper Trading Mode' : 'Live Exchange Proxy';
+
+        // Tickers
+        const strip = document.getElementById('cryptoTickerStrip');
+        strip.innerHTML = ASSETS.map(a => {
+          const info = prices[a.symbol];
+          const selected = state.selectedSymbol === a.symbol;
+          const pos = info.change24h >= 0;
+          return `
+            <button type="button" data-pick-symbol="${a.symbol}" class="glass-card rounded-xl p-3 text-left transition border ${selected ? 'border-emerald-500/70 bg-emerald-500/10' : 'border-slate-800 hover:border-slate-700'}">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-white">${a.symbol}</span>
+                <span class="${pos ? 'text-emerald-400' : 'text-rose-400'}">${pos ? '+' : ''}${info.change24h.toFixed(2)}%</span>
+              </div>
+              <div class="text-sm font-mono font-bold text-slate-100 mt-1">${fmtUsd(info.usd)}</div>
+            </button>
+          `;
+        }).join('');
+        strip.querySelectorAll('[data-pick-symbol]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedSymbol = btn.dataset.pickSymbol;
+            document.getElementById('tradeSymbolSelect').value = state.selectedSymbol;
+            renderCryptoUI();
+            updateChartData();
+            saveState();
+          });
+        });
+
+        // Header of Chart
+        const asset = ASSETS.find(a => a.symbol === state.selectedSymbol) || ASSETS[0];
+        const info = prices[asset.symbol];
+        document.getElementById('chartAssetTitle').textContent = `${asset.name} (${asset.symbol} / USD)`;
+        document.getElementById('chartAssetPrice').textContent = fmtUsd(info.usd);
+        const chEl = document.getElementById('chartAssetChange');
+        chEl.textContent = `${info.change24h >= 0 ? '+' : ''}${info.change24h.toFixed(2)}%`;
+        chEl.className = `text-xs font-semibold px-2 py-0.5 rounded-full ${info.change24h >= 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}`;
+
+        // Trade ticket estimate
+        const usd = Number(document.getElementById('tradeUsdInput').value || 0);
+        const qty = info.usd > 0 ? usd / info.usd : 0;
+        document.getElementById('tradeEstQty').textContent = `≈ ${qty.toFixed(asset.symbol === 'DOGE' ? 2 : 5)} ${asset.symbol}`;
+
+        // Positions Table
+        const tbody = document.getElementById('positionsTableBody');
+        const keys = Object.keys(state.positions).filter(k => state.positions[k] && state.positions[k].qty > 1e-8);
+        if (!keys.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-500">No open positions yet. Buy from the ticket or ask Agent Chat to trade.</td></tr>';
+        } else {
+          tbody.innerHTML = keys.map(sym => {
+            const p = state.positions[sym];
+            const cur = prices[sym]?.usd || p.avgEntry;
+            const pnl = (cur - p.avgEntry) * p.qty;
+            return `
+              <tr>
+                <td class="py-2.5 font-bold text-white">${sym}</td>
+                <td class="py-2.5 text-right font-mono">${p.qty.toFixed(sym === 'DOGE' ? 2 : 5)}</td>
+                <td class="py-2.5 text-right font-mono text-slate-300">${fmtUsd(p.avgEntry)}</td>
+                <td class="py-2.5 text-right font-mono font-semibold ${pnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${pnl >= 0 ? '+' : ''}${fmtUsd(pnl)}</td>
+                <td class="py-2.5 text-right">
+                  <button type="button" data-close-pos="${sym}" class="px-2 py-1 rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[10px] font-bold">Close</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+          tbody.querySelectorAll('[data-close-pos]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const sym = btn.dataset.closePos;
+              const p = state.positions[sym];
+              if (!p) return;
+              const usdVal = p.qty * (prices[sym]?.usd || p.avgEntry);
+              requestTradeExecution({ symbol: sym, side: 'SELL', usdAmount: usdVal, source: 'Close Position' });
+            });
+          });
+        }
+
+        // Order History
+        const hList = document.getElementById('tradeHistoryList');
+        if (!state.orders.length) {
+          hList.innerHTML = '<div class="text-slate-500 text-center py-6">No executed orders yet.</div>';
+        } else {
+          hList.innerHTML = state.orders.slice(0, 20).map(o => `
+            <div class="flex items-center justify-between bg-slate-950/60 border border-slate-800/80 rounded-xl px-3 py-2">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${o.side === 'BUY' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${o.side}</span>
+                <span class="font-bold text-white">${o.symbol}</span>
+                <span class="text-slate-400">${o.qty.toFixed(o.symbol === 'DOGE' ? 2 : 5)} @ ${fmtUsd(o.price)}</span>
+              </div>
+              <div class="text-right">
+                <div class="font-mono font-semibold text-white">${fmtUsd(o.usdAmount)}</div>
+                <div class="text-[10px] text-slate-500">${escapeHtml(o.time)} • ${escapeHtml(o.mode)}</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderChart() {
+        const ctx = document.getElementById('cryptoChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        const series = priceHistory[state.selectedSymbol] || [];
+        const labels = series.map((_, i) => `T-${series.length - 1 - i}`);
+        const color = (prices[state.selectedSymbol]?.change24h || 0) >= 0 ? '#10b981' : '#f43f5e';
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: `${state.selectedSymbol} USD`,
+              data: series,
+              borderColor: color,
+              backgroundColor: color + '22',
+              borderWidth: 2,
+              tension: 0.35,
+              fill: true,
+              pointRadius: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { color: 'rgba(51,65,85,0.25)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+              y: { grid: { color: 'rgba(51,65,85,0.25)' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      function updateChartData() {
+        if (!chartInstance) { renderChart(); return; }
+        const series = priceHistory[state.selectedSymbol] || [];
+        const color = (prices[state.selectedSymbol]?.change24h || 0) >= 0 ? '#10b981' : '#f43f5e';
+        chartInstance.data.labels = series.map((_, i) => `T-${series.length - 1 - i}`);
+        chartInstance.data.datasets[0].label = `${state.selectedSymbol} USD`;
+        chartInstance.data.datasets[0].data = series;
+        chartInstance.data.datasets[0].borderColor = color;
+        chartInstance.data.datasets[0].backgroundColor = color + '22';
+        chartInstance.update();
+      }
+
+      function requestTradeExecution({ symbol, side, usdAmount, source = 'Ticket', skipConfirm = false }) {
+        if (state.pausedAll) {
+          toast('Trading blocked: Emergency Pause All is active.', 'warn');
+          return { ok: false, message: 'Trading is currently paused by the **Pause All** kill switch.' };
+        }
+        const price = prices[symbol]?.usd;
+        if (!price || usdAmount <= 0) {
+          return { ok: false, message: 'Invalid order size or unavailable price.' };
+        }
+        const maxOrder = Number(document.getElementById('maxOrderInput').value || 5000);
+        if (usdAmount > maxOrder) {
+          toast(`Order exceeds max guardrail (${fmtUsd(maxOrder)})`, 'error');
+          addAudit(`BLOCKED ${side} ${symbol} ${fmtUsd(usdAmount)} (exceeds guardrail ${fmtUsd(maxOrder)})`);
+          return { ok: false, message: `Blocked by risk guardrail: order ${fmtUsd(usdAmount)} exceeds max order limit ${fmtUsd(maxOrder)}.` };
+        }
+
+        const requireConfirm = !skipConfirm && document.getElementById('confirmTradeToggle').checked;
+        if (requireConfirm) {
+          showConfirm({
+            title: `Confirm ${side} ${symbol}`,
+            subtitle: state.tradingMode === 'paper' ? 'Paper Trading Sandbox' : 'LIVE Exchange Proxy Order',
+            rows: [
+              ['Action', `${side} ${symbol}`],
+              ['Notional USD', fmtUsd(usdAmount)],
+              ['Est. Quantity', `${(usdAmount / price).toFixed(symbol === 'DOGE' ? 2 : 5)} ${symbol}`],
+              ['Spot Price', fmtUsd(price)],
+              ['Source', source]
+            ],
+            onConfirm: () => executeTradeNow({ symbol, side, usdAmount, source })
+          });
+          return { ok: true, pending: true, message: `Opened confirmation modal to **${side} ${fmtUsd(usdAmount)} of ${symbol}** at ~${fmtUsd(price)}.` };
+        }
+        return executeTradeNow({ symbol, side, usdAmount, source });
+      }
+
+      async function executeTradeNow({ symbol, side, usdAmount, source }) {
+        const price = prices[symbol].usd;
+        const qty = usdAmount / price;
+
+        if (state.tradingMode === 'live-proxy') {
+          if (!state.keys.cryptoProxy) {
+            toast('Add your /api/crypto-trade proxy URL in Keys & Deploy', 'warn');
+            addAudit(`FAILED LIVE ${side} ${symbol}: missing proxy URL`);
+            return { ok: false, message: 'Missing Live Exchange Proxy URL. Add it in **Keys & Deploy** or switch to Paper Trading.' };
+          }
+          try {
+            const res = await fetch(state.keys.cryptoProxy, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ symbol, side, usdAmount, maxOrderUsd: Number(document.getElementById('maxOrderInput').value || 5000) })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Proxy error');
+            addAudit(`LIVE ORDER ${data.orderId || ''}: ${side} ${fmtUsd(usdAmount)} ${symbol}`);
+            toast(`Live order submitted: ${side} ${symbol}`, 'success');
+          } catch (err) {
+            addAudit(`LIVE ERROR: ${err.message}`);
+            toast(`Live proxy error: ${err.message}`, 'error');
+            return { ok: false, message: `Live exchange proxy error: ${err.message}` };
+          }
+        } else {
+          if (side === 'BUY') {
+            if (usdAmount > state.paperCash + 0.01) {
+              toast('Insufficient paper cash balance', 'error');
+              return { ok: false, message: `Insufficient cash (${fmtUsd(state.paperCash)} available).` };
+            }
+            state.paperCash = Math.max(0, state.paperCash - usdAmount);
+            const cur = state.positions[symbol] || { qty: 0, avgEntry: price };
+            const totalCost = cur.qty * cur.avgEntry + usdAmount;
+            const newQty = cur.qty + qty;
+            state.positions[symbol] = { qty: newQty, avgEntry: totalCost / newQty };
+          } else {
+            const cur = state.positions[symbol];
+            if (!cur || cur.qty <= 1e-8) {
+              toast(`No ${symbol} position to sell`, 'error');
+              return { ok: false, message: `You don't hold any **${symbol}** to sell.` };
+            }
+            const sellQty = Math.min(cur.qty, qty);
+            const proceeds = sellQty * price;
+            state.paperCash += proceeds;
+            cur.qty -= sellQty;
+            if (cur.qty <= 1e-8) delete state.positions[symbol];
+          }
+        }
+
+        state.orders.unshift({
+          id: 'ord-' + Date.now(),
+          symbol, side, qty, price, usdAmount,
+          mode: state.tradingMode === 'paper' ? 'Paper' : 'Live',
+          source,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        addAudit(`${side} ${qty.toFixed(symbol === 'DOGE' ? 2 : 5)} ${symbol} (${fmtUsd(usdAmount)}) @ ${fmtUsd(price)} [${source}]`);
+        toast(`${side} executed: ${fmtUsd(usdAmount)} ${symbol}`, 'success');
+        saveState();
+        renderCryptoUI();
+        return { ok: true, message: `Executed **${side} ${qty.toFixed(symbol === 'DOGE' ? 2 : 5)} ${symbol}** (${fmtUsd(usdAmount)}) at **${fmtUsd(price)}**. New cash balance: **${fmtUsd(state.paperCash)}**.` };
+      }
+
+      // ================= AGENT COMMAND PARSER (HELIUM / TOOL CALLING) =================
+      function tryAgentToolCall(text) {
+        const lower = text.toLowerCase().trim();
+
+        // Buy / Sell crypto
+        const tradeMatch = lower.match(/\b(buy|sell)\s+\$?(\d+(?:\.\d+)?)\s*(?:dollars?\s*)?(?:of\s+)?(btc|bitcoin|eth|ethereum|sol|solana|xrp|doge|dogecoin|ada|cardano)\b/i);
+        if (tradeMatch) {
+          const side = tradeMatch[1].toUpperCase();
+          const usd = Number(tradeMatch[2]);
+          const rawSym = tradeMatch[3].toLowerCase();
+          const asset = ASSETS.find(a => a.symbol.toLowerCase() === rawSym || a.name.toLowerCase() === rawSym);
+          if (asset) {
+            const res = requestTradeExecution({ symbol: asset.symbol, side, usdAmount: usd, source: 'AI Agent Chat', skipConfirm: false });
+            return res.message;
+          }
+        }
+
+        // Price check
+        const priceMatch = lower.match(/\b(price|rate|quote|check)\b.*\b(btc|bitcoin|eth|ethereum|sol|solana|xrp|doge|dogecoin|ada|cardano)\b/i);
+        if (priceMatch) {
+          const rawSym = priceMatch[2].toLowerCase();
+          const asset = ASSETS.find(a => a.symbol.toLowerCase() === rawSym || a.name.toLowerCase() === rawSym);
+          if (asset) {
+            const info = prices[asset.symbol];
+            return `**${asset.name} (${asset.symbol})** is currently **${fmtUsd(info.usd)}** (${info.change24h >= 0 ? '+' : ''}${info.change24h.toFixed(2)}% 24h). Say \`Buy $250 of ${asset.symbol}\` to place an order.`;
+          }
+        }
+
+        // Portfolio check
+        if (/\b(portfolio|pnl|balance|holdings|equity)\b/.test(lower)) {
+          const pf = computePortfolio();
+          const lines = Object.keys(state.positions).map(sym => {
+            const p = state.positions[sym];
+            const cur = prices[sym]?.usd || p.avgEntry;
+            return `• **${sym}**: ${p.qty.toFixed(sym === 'DOGE' ? 2 : 5)} (avg ${fmtUsd(p.avgEntry)}, PnL ${fmtUsd((cur - p.avgEntry) * p.qty)})`;
+          });
+          return `**Portfolio Snapshot (${state.tradingMode === 'paper' ? 'Paper' : 'Live'}):**\n• Total Equity: **${fmtUsd(pf.equity)}** (${pf.pnl >= 0 ? '+' : ''}${pf.pnlPct.toFixed(2)}%)\n• Cash: **${fmtUsd(state.paperCash)}**\n${lines.length ? lines.join('\n') : '• No open crypto positions yet.'}`;
+        }
+
+        // Add task
+        const taskMatch = text.match(/^add task:\s*(.+)/i);
+        if (taskMatch) {
+          state.tasks.unshift({ id: 't-' + Date.now(), text: taskMatch[1].trim(), done: false });
+          renderTasks();
+          saveState();
+          addAudit(`TASK ADDED: ${taskMatch[1].trim()}`);
+          return `Added task to your queue: **${taskMatch[1].trim()}**.`;
+        }
+
+        // Set alert
+        const alertMatch = lower.match(/alert\s+(btc|eth|sol|xrp|doge|ada)\s*(>|<|above|below)\s*\$?(\d+(?:\.\d+)?)/i);
+        if (alertMatch) {
+          const sym = alertMatch[1].toUpperCase();
+          const dir = (alertMatch[2] === '>' || alertMatch[2] === 'above') ? 'above' : 'below';
+          const target = Number(alertMatch[3]);
+          state.alerts.unshift({ id: 'al-' + Date.now(), symbol: sym, dir, price: target, active: true });
+          renderAlerts();
+          saveState();
+          return `Price alert active: **${sym} ${dir} ${fmtUsd(target)}**.`;
+        }
+
+        return null;
+      }
+
+      function runHeliumBrain(prompt) {
+        const lower = prompt.toLowerCase();
+        if (lower.includes('analyze') && (lower.includes('btc') || lower.includes('market') || lower.includes('sol') || lower.includes('eth'))) {
+          const summary = ASSETS.slice(0, 3).map(a => {
+            const p = prices[a.symbol];
+            return `• **${a.symbol}**: ${fmtUsd(p.usd)} (${p.change24h >= 0 ? '+' : ''}${p.change24h.toFixed(2)}%)`;
+          }).join('\n');
+          return `**Helium Fast Market Brief:**\n${summary}\n\nMomentum favors the strongest 24h mover above. Keep position sizes under your max guardrail and confirm live orders before execution.`;
+        }
+        return `**Helium Brain (0ms local engine):** Ready to act on commands. Add your **Gemini API key** in *Keys & Deploy* to unlock full streaming AI reasoning, or try \`Buy $250 of BTC\`, \`Portfolio\`, or \`Alert BTC > 105000\`.`;
+      }
+
+      // ================= CHAT & STREAMING =================
+      function renderChat() {
+        const box = document.getElementById('chatMessages');
+        box.innerHTML = state.messages.map(m => {
+          const isUser = m.role === 'user';
+          const brainInfo = BRAINS.find(b => b.id === m.brain) || BRAINS[0];
+          return `
+            <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[88%] sm:max-w-[78%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                isUser
+                  ? 'bg-emerald-500 text-slate-950 font-medium rounded-br-sm'
+                  : 'bg-slate-900 border border-slate-800 text-slate-100 rounded-bl-sm'
+              }">
+                ${!isUser ? `<div class="flex items-center gap-2 mb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  <span>${escapeHtml(brainInfo.name)}</span>
+                  ${m.latency ? `<span class="text-slate-500 font-mono">${m.latency}ms</span>` : ''}
+                </div>` : ''}
+                <div class="msg-body">${isUser ? escapeHtml(m.text) : renderMarkdownLite(m.text)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      async function callGeminiStreaming(prompt, onToken, signal) {
+        const key = state.keys.gemini.trim();
+        if (!key) throw new Error('NO_KEY');
+        const pf = computePortfolio();
+        const marketCtx = ASSETS.map(a => `${a.symbol}: ${fmtUsd(prices[a.symbol].usd)} (${prices[a.symbol].change24h.toFixed(2)}%)`).join(', ');
+        const systemText = `You are Gemini Brain inside TaskPulse Pro, a fast, accurate, responsive AI agent capable of live crypto analysis and paper/proxy trading commands. Live market snapshot: ${marketCtx}. Portfolio equity: ${fmtUsd(pf.equity)}, cash: ${fmtUsd(state.paperCash)}. Give crisp, high-signal answers.`;
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${encodeURIComponent(key)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal,
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemText }] },
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.5, maxOutputTokens: 800 }
+          })
+        });
+        if (!res.ok) throw new Error('Gemini API HTTP ' + res.status);
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let full = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (const line of lines) {
+            if (!line.startsWith('data:')) continue;
+            const jsonStr = line.slice(5).trim();
+            if (!jsonStr || jsonStr === '[DONE]') continue;
+            try {
+              const obj = JSON.parse(jsonStr);
+              const chunk = obj.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              if (chunk) {
+                full += chunk;
+                onToken(full);
+              }
+            } catch (e) { /* skip partial chunk */ }
+          }
+        }
+        return full;
+      }
+
+      async function callOpenAICompat({ url, key, model, prompt, systemExtra = '', signal }) {
+        if (!key) throw new Error('NO_KEY');
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${key}`
+          },
+          signal,
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: 'system', content: 'You are an expert AI agent inside TaskPulse Pro. Be concise, accurate, and actionable.' + systemExtra },
+              { role: 'user', content: prompt }
+            ]
+          })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || 'No response returned.';
+      }
+
+      async function handleSendPrompt(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        document.getElementById('chatInput').value = '';
+        state.messages.push({ id: 'u-' + Date.now(), role: 'user', text: clean });
+        renderChat();
+
+        const t0 = performance.now();
+        // 1. Check immediate agent tool calls (Buy/Sell/Alert/Portfolio/Task)
+        const toolResult = tryAgentToolCall(clean);
+        if (toolResult) {
+          const latency = Math.max(1, Math.round(performance.now() - t0));
+          state.messages.push({ id: 'a-' + Date.now(), role: 'assistant', brain: state.activeBrain, latency, text: toolResult });
+          document.getElementById('latencyBadge').textContent = `${latency}ms • tool`;
+          renderChat();
+          saveState();
+          return;
+        }
+
+        // 2. Dispatch to selected AI Brain
+        const msgId = 'a-' + Date.now();
+        const usedBrain = state.activeBrain;
+        state.messages.push({ id: msgId, role: 'assistant', brain: usedBrain, latency: 0, text: '...' });
+        renderChat();
+
+        const stopBtn = document.getElementById('stopStreamBtn');
+        stopBtn.classList.remove('hidden');
+        stopBtn.classList.add('flex');
+        abortController = new AbortController();
+
+        const msgObj = state.messages.find(m => m.id === msgId);
+        try {
+          let reply = '';
+          if (usedBrain === 'helium') {
+            reply = runHeliumBrain(clean);
+          } else if (usedBrain === 'gemini') {
+            reply = await callGeminiStreaming(clean, (partial) => {
+              msgObj.text = partial;
+              renderChat();
+            }, abortController.signal);
+          } else if (usedBrain === 'grok') {
+            reply = await callOpenAICompat({
+              url: 'https://api.x.ai/v1/chat/completions',
+              key: state.keys.grok.trim(),
+              model: 'grok-3-mini',
+              prompt: clean,
+              signal: abortController.signal
+            });
+          } else if (usedBrain === 'openai') {
+            reply = await callOpenAICompat({
+              url: 'https://api.openai.com/v1/chat/completions',
+              key: state.keys.openai.trim(),
+              model: 'gpt-4.1-mini',
+              prompt: clean,
+              signal: abortController.signal
+            });
+          } else if (usedBrain === 'chatgpt') {
+            reply = await callOpenAICompat({
+              url: 'https://api.openai.com/v1/chat/completions',
+              key: state.keys.openai.trim(),
+              model: 'gpt-4o',
+              prompt: clean,
+              systemExtra: ' Respond in warm, natural ChatGPT conversational style.',
+              signal: abortController.signal
+            });
+          }
+          msgObj.text = reply || runHeliumBrain(clean);
+          msgObj.latency = Math.round(performance.now() - t0);
+          document.getElementById('latencyBadge').textContent = `${msgObj.latency}ms`;
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            msgObj.text = (msgObj.text === '...' ? 'Generation stopped.' : msgObj.text + '\n*(stopped)*');
+          } else if (state.autoFallback) {
+            msgObj.brain = 'helium';
+            msgObj.text = runHeliumBrain(clean) + (err.message === 'NO_KEY' ? '' : `\n\n*(Auto-fallback after: ${err.message})*`);
+          } else {
+            msgObj.text = `Error calling ${usedBrain}: ${err.message}`;
+          }
+          msgObj.latency = Math.round(performance.now() - t0);
+          document.getElementById('latencyBadge').textContent = `${msgObj.latency}ms • fallback`;
+        } finally {
+          stopBtn.classList.add('hidden');
+          stopBtn.classList.remove('flex');
+          abortController = null;
+          renderChat();
+          saveState();
+        }
+      }
+
+      // ================= NORA LIVE CALL (NUANCE LABS) =================
+      function setNoraVisual(mode, statusText) {
+        const orb = document.getElementById('noraOrb');
+        const ring = document.getElementById('noraRing');
+        const badge = document.getElementById('noraCallStatusBadge');
+        orb.classList.remove('nora-orb-idle', 'nora-orb-listen', 'nora-orb-speak');
+        if (mode === 'listening') {
+          orb.classList.add('nora-orb-listen');
+          ring.classList.remove('hidden');
+          badge.textContent = 'Live • Listening';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+        } else if (mode === 'speaking') {
+          orb.classList.add('nora-orb-speak');
+          ring.classList.remove('hidden');
+          badge.textContent = 'Live • Speaking';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40';
+        } else if (mode === 'connecting') {
+          orb.classList.add('nora-orb-listen');
+          ring.classList.add('hidden');
+          badge.textContent = 'Connecting...';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        } else {
+          orb.classList.add('nora-orb-idle');
+          ring.classList.add('hidden');
+          badge.textContent = 'Standby';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
+        }
+        document.getElementById('noraStateText').textContent = statusText;
+      }
+
+      function appendNoraLog(speaker, text) {
+        const box = document.getElementById('noraTranscript');
+        if (box.querySelector('.italic')) box.innerHTML = '';
+        const div = document.createElement('div');
+        div.innerHTML = `<strong class="${speaker === 'Nora' ? 'text-purple-300' : 'text-cyan-300'}">${escapeHtml(speaker)}:</strong> ${escapeHtml(text)}`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      async function requestMicAccess() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          toast('Microphone API unavailable in this browser/frame.', 'warn');
+          document.getElementById('noraMicStatusLabel').textContent = 'Unavailable';
+          return false;
+        }
+        try {
+          if (!noraMicStream) {
+            noraMicStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+          }
+          noraMicStream.getAudioTracks().forEach(t => { t.enabled = !noraMuted; });
+          const dot = document.getElementById('noraMicStatusDot');
+          const lbl = document.getElementById('noraMicStatusLabel');
+          if (dot) dot.className = noraMuted ? 'w-2 h-2 rounded-full bg-amber-400 shrink-0' : 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+          if (lbl) lbl.textContent = noraMuted ? 'Muted' : 'Mic live';
+
+          // Start live volume meter
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && !noraAudioCtx) {
+            noraAudioCtx = new AC();
+            const source = noraAudioCtx.createMediaStreamSource(noraMicStream);
+            noraAnalyser = noraAudioCtx.createAnalyser();
+            noraAnalyser.fftSize = 128;
+            source.connect(noraAnalyser);
+            const data = new Uint8Array(noraAnalyser.frequencyBinCount);
+            const tick = () => {
+              if (!noraMicStream) return;
+              noraAnalyser.getByteFrequencyData(data);
+              const avg = data.reduce((s, v) => s + v, 0) / data.length;
+              const pct = noraMuted ? 0 : Math.min(100, Math.round((avg / 90) * 100));
+              const bar = document.getElementById('noraMicLevelBar');
+              if (bar) bar.style.width = pct + '%';
+              noraMeterRaf = requestAnimationFrame(tick);
+            };
+            tick();
+          }
+          return true;
+        } catch (err) {
+          const msg = err.name === 'NotAllowedError'
+            ? 'Mic blocked — allow microphone access in browser settings (or open deployed HTTPS site).'
+            : `Mic error: ${err.message}`;
+          toast(msg, 'error');
+          appendNoraLog('System', msg);
+          document.getElementById('noraMicStatusDot').className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+          document.getElementById('noraMicStatusLabel').textContent = 'Blocked';
+          return false;
+        }
+      }
+
+      function stopMicStream() {
+        if (noraMeterRaf) { cancelAnimationFrame(noraMeterRaf); noraMeterRaf = null; }
+        if (noraSpeechRec) { try { noraSpeechRec.stop(); } catch (e) {} noraSpeechRec = null; }
+        if (noraMicStream) { noraMicStream.getTracks().forEach(t => t.stop()); noraMicStream = null; }
+        if (noraAudioCtx) { noraAudioCtx.close().catch(() => {}); noraAudioCtx = null; noraAnalyser = null; }
+        const bar = document.getElementById('noraMicLevelBar');
+        const dot = document.getElementById('noraMicStatusDot');
+        const lbl = document.getElementById('noraMicStatusLabel');
+        if (bar) bar.style.width = '0%';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-600 shrink-0';
+        if (lbl) lbl.textContent = 'Mic off';
+      }
+
+      function startNoraVoiceLoop() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR || !noraActive) return;
+        if (noraSpeechRec) { try { noraSpeechRec.stop(); } catch (e) {} }
+        noraSpeechRec = new SR();
+        noraSpeechRec.lang = 'en-US';
+        noraSpeechRec.continuous = true;
+        noraSpeechRec.interimResults = false;
+        noraSpeechRec.onresult = async (ev) => {
+          if (noraMuted || !noraActive) return;
+          const res = ev.results[ev.results.length - 1];
+          if (!res || !res.isFinal) return;
+          const said = res[0].transcript.trim();
+          if (!said) return;
+          appendNoraLog('You', said);
+          const toolReply = tryAgentToolCall(said);
+          if (toolReply) {
+            const plain = toolReply.replace(/\*\*/g, '').replace(/`/g, '');
+            appendNoraLog('Nora', plain);
+            speakNora(plain);
+            return;
+          }
+          let answer = '';
+          if (state.keys.gemini) {
+            try {
+              answer = await callGeminiStreaming(`Reply in 1-2 short spoken sentences as Nora on a live voice call: "${said}"`, () => {}, new AbortController().signal);
+            } catch (e) { answer = ''; }
+          }
+          if (!answer) answer = runHeliumBrain(said).replace(/\*\*/g, '').replace(/`/g, '');
+          appendNoraLog('Nora', answer);
+          speakNora(answer);
+        };
+        noraSpeechRec.onend = () => {
+          if (noraActive && !noraMuted) {
+            setTimeout(() => { if (noraActive) startNoraVoiceLoop(); }, 350);
+          }
+        };
+        try { noraSpeechRec.start(); } catch (e) { /* already running */ }
+      }
+
+      function startNoraTimer() {
+        clearInterval(noraTimerId);
+        noraSeconds = 0;
+        document.getElementById('noraTimer').textContent = '00:00';
+        noraTimerId = setInterval(() => {
+          noraSeconds++;
+          const m = String(Math.floor(noraSeconds / 60)).padStart(2, '0');
+          const s = String(noraSeconds % 60).padStart(2, '0');
+          document.getElementById('noraTimer').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+
+      function speakNora(text) {
+        if (!('speechSynthesis' in window) || noraMuted) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.04;
+        setNoraVisual('speaking', 'Nora is responding...');
+        u.onend = () => { if (noraActive) setNoraVisual('listening', 'Listening on live call...'); };
+        window.speechSynthesis.speak(u);
+      }
+
+      async function startNoraCall() {
+        if (!document.getElementById('noraConsentCheck').checked) {
+          toast('Please check the mic/camera consent box first.', 'warn');
+          return;
+        }
+        const mode = document.getElementById('noraEngineMode').value;
+        const personaId = document.getElementById('noraPersonaInput').value.trim() || 'nora';
+        noraActive = true;
+        document.getElementById('noraStartBtn').disabled = true;
+        document.getElementById('noraEndBtn').disabled = false;
+        setNoraVisual('connecting', `Initializing ${mode === 'nuance' ? 'Nuance Labs Nuplex' : 'Gemini Voice Preview'}...`);
+        await requestMicAccess();
+
+        if (mode === 'nuance' && state.keys.nuanceProxy) {
+          try {
+            // Step 1: Mint short-lived session token (st_...) from user's secure backend
+            const tokRes = await fetch(state.keys.nuanceProxy, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ persona_id: personaId, end_user_id: 'taskpulse-' + Date.now() })
+            });
+            if (!tokRes.ok) throw new Error('Token proxy HTTP ' + tokRes.status);
+            const tokData = await tokRes.json();
+            noraSessionToken = tokData.token;
+
+            // Step 2: Create conversation via Nuance Browser API
+            const convRes = await fetch('https://api.nuancelabs.ai/conversation', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${noraSessionToken}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({})
+            });
+            if (!convRes.ok) throw new Error('Nuance /conversation HTTP ' + convRes.status);
+            const conv = await convRes.json();
+            noraConversationId = conv.id || conv.conversation_id;
+            startNoraTimer();
+            setNoraVisual('listening', `Connected to Nora (${personaId}) via Nuplex`);
+            appendNoraLog('Nora', `Live Nuance Labs session connected (ID: ${noraConversationId}).`);
+            addAudit(`NORA CALL STARTED (${personaId}, ${noraConversationId})`);
+            pollNuanceEvents();
+            return;
+          } catch (err) {
+            appendNoraLog('System', `Nuance API note: ${err.message}. Falling back to Gemini Voice Preview.`);
+            toast('Nuance proxy unavailable; using voice preview.', 'warn');
+          }
+        }
+
+        // Instant Browser Voice Preview backed by Gemini / Helium
+        startNoraTimer();
+        setNoraVisual('listening', 'Voice preview active — speak or chat');
+        appendNoraLog('Nora', "Hi! I'm Nora in live voice preview. Ask me about BTC, your portfolio, or any task.");
+        speakNora("Hi! I'm Nora in live voice preview. Ask me about Bitcoin, your portfolio, or any task.");
+        startNoraVoiceLoop();
+        addAudit('NORA LIVE VOICE PREVIEW STARTED');
+      }
+
+      async function pollNuanceEvents() {
+        if (!noraActive || !noraConversationId || !noraSessionToken) return;
+        noraPollAbort = new AbortController();
+        try {
+          const res = await fetch(`https://api.nuancelabs.ai/conversation/${noraConversationId}/events`, {
+            headers: { 'Authorization': `Bearer ${noraSessionToken}` },
+            signal: noraPollAbort.signal
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.events)) {
+              data.events.forEach(ev => {
+                if (ev.type === 'ended') endNoraCall();
+                else if (ev.type === 'started') setNoraVisual('listening', 'Nora is live and listening');
+              });
+            }
+          }
+        } catch (e) { /* aborted or ended */ }
+        if (noraActive) setTimeout(pollNuanceEvents, 1200);
+      }
+
+      async function endNoraCall() {
+        noraActive = false;
+        clearInterval(noraTimerId);
+        if (noraPollAbort) noraPollAbort.abort();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        stopMicStream();
+        if (noraConversationId && noraSessionToken) {
+          fetch(`https://api.nuancelabs.ai/conversation/${noraConversationId}/abandon`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${noraSessionToken}` }
+          }).catch(() => {});
+        }
+        noraConversationId = null;
+        noraSessionToken = null;
+        document.getElementById('noraStartBtn').disabled = false;
+        document.getElementById('noraEndBtn').disabled = true;
+        setNoraVisual('idle', 'Call ended');
+        appendNoraLog('System', 'Call ended cleanly.');
+        addAudit('NORA LIVE CALL ENDED');
+      }
+
+      // ================= TASKS, ALERTS & AUDIT =================
+      function renderTasks() {
+        const list = document.getElementById('taskList');
+        const active = state.tasks.filter(t => !t.done).length;
+        document.getElementById('taskCountBadge').textContent = `${active} active`;
+        list.innerHTML = state.tasks.map(t => `
+          <li class="flex items-center justify-between gap-2 bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? 'checked' : ''} class="accent-emerald-500" />
+              <span class="${t.done ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHtml(t.text)}</span>
+            </label>
+            <button type="button" data-del-task="${t.id}" class="text-slate-500 hover:text-rose-400">×</button>
+          </li>
+        `).join('');
+        list.querySelectorAll('[data-toggle-task]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const t = state.tasks.find(x => x.id === cb.dataset.toggleTask);
+            if (t) t.done = cb.checked;
+            renderTasks();
+            saveState();
+          });
+        });
+        list.querySelectorAll('[data-del-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.tasks = state.tasks.filter(x => x.id !== btn.dataset.delTask);
+            renderTasks();
+            saveState();
+          });
+        });
+      }
+
+      function renderAlerts() {
+        const list = document.getElementById('alertList');
+        if (!state.alerts.length) {
+          list.innerHTML = '<div class="text-xs text-slate-500 py-3 text-center">No active price alerts.</div>';
+          return;
+        }
+        list.innerHTML = state.alerts.map(a => `
+          <div class="flex items-center justify-between bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+            <div>
+              <span class="font-bold text-white">${a.symbol}</span>
+              <span class="text-slate-400"> ${a.dir} </span>
+              <span class="font-mono text-cyan-300">${fmtUsd(a.price)}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] px-1.5 py-0.5 rounded ${a.active ? 'bg-emerald-500/15 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${a.active ? 'Armed' : 'Triggered'}</span>
+              <button type="button" data-del-alert="${a.id}" class="text-slate-500 hover:text-rose-400">×</button>
+            </div>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-del-alert]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.alerts = state.alerts.filter(x => x.id !== btn.dataset.delAlert);
+            renderAlerts();
+            saveState();
+          });
+        });
+      }
+
+      function checkPriceAlerts() {
+        if (state.pausedAll) return;
+        let changed = false;
+        state.alerts.forEach(a => {
+          if (!a.active) return;
+          const p = prices[a.symbol]?.usd;
+          if (!p) return;
+          const hit = (a.dir === 'above' && p >= a.price) || (a.dir === 'below' && p <= a.price);
+          if (hit) {
+            a.active = false;
+            changed = true;
+            toast(`ALERT: ${a.symbol} is ${a.dir} ${fmtUsd(a.price)} (${fmtUsd(p)})`, 'warn');
+            addAudit(`ALERT TRIGGERED: ${a.symbol} ${a.dir} ${fmtUsd(a.price)} @ ${fmtUsd(p)}`);
+          }
+        });
+        if (changed) { renderAlerts(); saveState(); }
+      }
+
+      function renderAudit() {
+        const box = document.getElementById('auditLogList');
+        box.innerHTML = state.auditLog.length
+          ? state.auditLog.map(line => `<div class="truncate">${escapeHtml(line)}</div>`).join('')
+          : '<div class="text-slate-600 italic">No events logged yet.</div>';
+      }
+
+      function buildWebsiteHtml() {
+        const title = document.getElementById('builderTitle')?.value.trim() || 'TaskPulse AI Desk';
+        const sub = document.getElementById('builderSubtitle')?.value.trim() || '5-Brain Agent • Nora Live • Crypto Automation';
+        const extra = document.getElementById('builderPrompt')?.value.trim() || 'Built with TaskPulse Pro Website Builder.';
+        const cta = document.getElementById('builderCtaText')?.value.trim() || 'Launch Live Agent';
+        const theme = document.getElementById('builderTheme')?.value || 'emerald';
+        const themes = {
+          emerald: { bg: '#060a13', card: '#0f172a', text: '#f1f5f9', muted: '#94a3b8', accent: '#10b981', accent2: '#06b6d4' },
+          purple: { bg: '#0c0618', card: '#1a1033', text: '#f5f3ff', muted: '#c4b5fd', accent: '#a855f7', accent2: '#ec4899' },
+          amber: { bg: '#0f0b05', card: '#1c160b', text: '#fefce8', muted: '#fde68a', accent: '#f59e0b', accent2: '#10b981' },
+          light: { bg: '#f8fafc', card: '#ffffff', text: '#0f172a', muted: '#475569', accent: '#059669', accent2: '#0284c7' }
+        };
+        const c = themes[theme] || themes.emerald;
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${escapeHtml(title)}</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:${c.bg};color:${c.text};line-height:1.5;}
+  .wrap{max-width:760px;margin:0 auto;padding:44px 20px;text-align:center;}
+  .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:${c.accent}22;color:${c.accent};border:1px solid ${c.accent}55;font-size:12px;font-weight:700;letter-spacing:.04em;}
+  h1{font-size:clamp(28px,5vw,44px);margin:16px 0 8px;letter-spacing:-0.02em;}
+  p.sub{color:${c.muted};font-size:16px;max-width:540px;margin:0 auto 24px;}
+  .cta{display:inline-block;padding:12px 24px;border-radius:12px;background:linear-gradient(90deg,${c.accent},${c.accent2});color:#060a13;font-weight:800;text-decoration:none;font-size:14px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:34px;text-align:left;}
+  .card{background:${c.card};border:1px solid ${c.accent}33;border-radius:16px;padding:18px;}
+  .card h3{margin:0 0 6px;font-size:15px;}
+  .card p{margin:0;font-size:13px;color:${c.muted};}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">LIVE • POWERED BY TASKPULSE PRO</span>
+    <h1>${escapeHtml(title)}</h1>
+    <p class="sub">${escapeHtml(sub)}</p>
+    <a href="#features" class="cta">${escapeHtml(cta)}</a>
+    <div id="features" class="grid">
+      <div class="card"><h3>5-Brain AI Chat</h3><p>Fast Gemini streaming with Helium, Grok, OpenAI, and ChatGPT routing.</p></div>
+      <div class="card"><h3>Nora Live Call</h3><p>Real-time voice &amp; video assistant powered by Nuance Labs Nuplex.</p></div>
+      <div class="card"><h3>Auto-Reply &amp; Crypto</h3><p>${escapeHtml(extra)}</p></div>
+    </div>
+  </div>
+</body>
+</html>`;
+      }
+
+      function renderBuilderPreview() {
+        const html = buildWebsiteHtml();
+        state.generatedSiteHtml = html;
+        const frame = document.getElementById('websitePreviewFrame');
+        if (frame) frame.srcdoc = html;
+        const slug = (document.getElementById('builderTitle')?.value || 'generated-site').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        const fn = document.getElementById('builderFileName');
+        if (fn) fn.textContent = `sites/${slug || 'latest-site'}.html`;
+      }
+
+      function downloadTextFile(filename, content, mime = 'text/plain') {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`Downloaded ${filename}`, 'success');
+      }
+
+      function renderCustomAgents() {
+        const wrap = document.getElementById('customAgentsList');
+        const cnt = document.getElementById('customAgentCount');
+        if (!wrap) return;
+        cnt.textContent = `${state.customAgents.length} agents`;
+        wrap.innerHTML = state.customAgents.map(ag => `
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-bold text-white flex items-center gap-2">${escapeHtml(ag.name)} <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${escapeHtml(ag.brain)}</span></div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-launch-agent="${ag.id}" class="px-2 py-0.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-[10px] font-bold">Use</button>
+                <button type="button" data-del-agent="${ag.id}" class="text-slate-500 hover:text-rose-400 px-1">×</button>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400">${escapeHtml(ag.prompt)}</p>
+            <div class="flex flex-wrap gap-1">${(ag.tools || []).map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">${escapeHtml(t)}</span>`).join('')}</div>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('[data-launch-agent]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ag = state.customAgents.find(x => x.id === btn.dataset.launchAgent);
+            if (!ag) return;
+            state.activeBrain = ag.brain;
+            renderBrainPills();
+            switchTab('agent');
+            document.getElementById('chatInput').value = `[Agent: ${ag.name}] `;
+            document.getElementById('chatInput').focus();
+            toast(`Activated agent "${ag.name}" on ${ag.brain}`, 'success');
+          });
+        });
+        wrap.querySelectorAll('[data-del-agent]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.customAgents = state.customAgents.filter(x => x.id !== btn.dataset.delAgent);
+            renderCustomAgents();
+            saveState();
+          });
+        });
+      }
+
+      function renderReplyRules() {
+        const list = document.getElementById('replyRulesList');
+        if (!list) return;
+        list.innerHTML = state.replyRules.map(r => `
+          <div class="flex items-center justify-between gap-2 bg-slate-950/60 border border-slate-800 rounded-lg px-2.5 py-1.5">
+            <div class="truncate"><span class="font-bold text-cyan-300">${escapeHtml(r.keyword)}</span> → <span class="text-slate-300">${escapeHtml(r.response)}</span></div>
+            <button type="button" data-del-rule="${r.id}" class="text-slate-500 hover:text-rose-400 shrink-0">×</button>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-del-rule]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.replyRules = state.replyRules.filter(x => x.id !== btn.dataset.delRule);
+            renderReplyRules();
+            saveState();
+          });
+        });
+      }
+
+      function renderModerationQueue() {
+        const list = document.getElementById('moderationQueueList');
+        const badge = document.getElementById('modQueueCount');
+        if (!list) return;
+        const pending = state.moderationQueue.filter(m => m.status === 'pending').length;
+        badge.textContent = `${pending} pending`;
+        if (!state.moderationQueue.length) {
+          list.innerHTML = '<div class="text-xs text-slate-500 text-center py-6">No messages in moderation queue yet.</div>';
+          return;
+        }
+        list.innerHTML = state.moderationQueue.map(m => {
+          const stClass = m.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35' : m.status === 'rejected' ? 'bg-rose-500/20 text-rose-300 border-rose-500/35' : 'bg-amber-500/20 text-amber-300 border-amber-500/35';
+          const waHref = `https://wa.me/?text=${encodeURIComponent(m.reply)}`;
+          const mailHref = `mailto:?subject=${encodeURIComponent('Re: ' + m.sender)}&body=${encodeURIComponent(m.reply)}`;
+          return `
+            <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-bold text-white">${escapeHtml(m.sender)} <span class="text-[10px] font-normal text-slate-400">• ${escapeHtml(m.channel)} • ${escapeHtml(m.time)}</span></div>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${stClass}">${escapeHtml(m.status)}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 italic">"${escapeHtml(m.incoming)}"</div>
+              <div class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-emerald-100 text-[11px]">${escapeHtml(m.reply)}</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-mod-approve="${m.id}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-300 font-bold text-[10px]">Approve</button>
+                <button type="button" data-mod-reject="${m.id}" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 font-bold text-[10px]">Reject</button>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px]">WhatsApp</a>
+                <a href="${mailHref}" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px]">Mail</a>
+                <button type="button" data-mod-del="${m.id}" class="ml-auto text-slate-500 hover:text-rose-400 text-[10px]">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        list.querySelectorAll('[data-mod-approve]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.moderationQueue.find(x => x.id === btn.dataset.modApprove);
+            if (item) { item.status = 'approved'; addAudit(`MODERATED APPROVED: ${item.sender} (${item.channel})`); }
+            renderModerationQueue(); saveState();
+            toast('Approved — ready to save to repo!', 'success');
+          });
+        });
+        list.querySelectorAll('[data-mod-reject]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.moderationQueue.find(x => x.id === btn.dataset.modReject);
+            if (item) { item.status = 'rejected'; addAudit(`MODERATED REJECTED: ${item.sender}`); }
+            renderModerationQueue(); saveState();
+          });
+        });
+        list.querySelectorAll('[data-mod-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.moderationQueue = state.moderationQueue.filter(x => x.id !== btn.dataset.modDel);
+            renderModerationQueue(); saveState();
+          });
+        });
+      }
+
+      function getModeratedPayload() {
+        return JSON.stringify({
+          repository: state.github.repo || 'donblue01/Taskpulse',
+          updatedAt: new Date().toISOString(),
+          autoReplyEnabled: state.autoReplyEnabled,
+          rules: state.replyRules,
+          approvedReplies: state.moderationQueue.filter(m => m.status === 'approved'),
+          pendingCount: state.moderationQueue.filter(m => m.status === 'pending').length
+        }, null, 2);
+      }
+
+      async function commitFileToGitHub(filePath, content, commitMessage) {
+        const repo = (state.github.repo || '').trim();
+        const branch = (state.github.branch || 'main').trim();
+        const token = (state.github.token || '').trim();
+        if (!repo || !token) {
+          toast('Add your GitHub Fine-Grained Token in Keys & Deploy first.', 'warn');
+          switchTab('deploy');
+          return;
+        }
+        try {
+          const apiBase = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+          const headers = {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          };
+          let sha = undefined;
+          const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha;
+          }
+          const b64 = btoa(unescape(encodeURIComponent(content)));
+          const putRes = await fetch(apiBase, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify({ message: commitMessage, content: b64, branch, ...(sha ? { sha } : {}) })
+          });
+          const data = await putRes.json();
+          if (!putRes.ok) throw new Error(data.message || `GitHub HTTP ${putRes.status}`);
+          toast(`Committed ${filePath} to ${repo}!`, 'success');
+          addAudit(`GITHUB COMMIT: ${repo}/${filePath} (${branch})`);
+          const st = document.getElementById('ghSyncStatus');
+          if (st) {
+            st.textContent = `Synced ${filePath}`;
+            st.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          }
+        } catch (err) {
+          toast(`GitHub commit failed: ${err.message}`, 'error');
+          addAudit(`GITHUB ERROR: ${err.message}`);
+        }
+      }
+
+      function syncKeysUI() {
+        document.getElementById('keyGemini').value = state.keys.gemini || '';
+        document.getElementById('keyOpenAI').value = state.keys.openai || '';
+        document.getElementById('keyGrok').value = state.keys.grok || '';
+        document.getElementById('urlNuanceProxy').value = state.keys.nuanceProxy || '';
+        document.getElementById('urlCryptoProxy').value = state.keys.cryptoProxy || '';
+        if (document.getElementById('ghRepoInput')) document.getElementById('ghRepoInput').value = state.github.repo || 'donblue01/Taskpulse';
+        if (document.getElementById('ghBranchInput')) document.getElementById('ghBranchInput').value = state.github.branch || 'main';
+        if (document.getElementById('ghTokenInput')) document.getElementById('ghTokenInput').value = state.github.token || '';
+        if (state.github.token && document.getElementById('ghSyncStatus')) { document.getElementById('ghSyncStatus').textContent = 'Token ready'; }
+      }
+
+      // ================= WIRE EVENTS =================
+      function init() {
+        // Populate selects
+        const tradeSel = document.getElementById('tradeSymbolSelect');
+        const alertSel = document.getElementById('alertSymbol');
+        ASSETS.forEach(a => {
+          tradeSel.innerHTML += `<option value="${a.symbol}">${a.name} (${a.symbol})</option>`;
+          alertSel.innerHTML += `<option value="${a.symbol}">${a.symbol}</option>`;
+        });
+        tradeSel.value = state.selectedSymbol;
+        document.getElementById('tradingModeSelect').value = state.tradingMode;
+
+        // Tabs
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        document.querySelectorAll('[data-goto-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab));
+        });
+
+        // Header Pause All Kill Switch
+        document.getElementById('headerKillBtn').addEventListener('click', () => {
+          state.pausedAll = !state.pausedAll;
+          const lbl = document.getElementById('headerKillLabel');
+          const pill = document.getElementById('autopilotStatusPill');
+          if (state.pausedAll) {
+            lbl.textContent = 'Resume All';
+            pill.textContent = 'PAUSED';
+            pill.className = 'text-xs px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 font-semibold';
+            toast('Emergency Pause All enabled — trades & alerts halted.', 'warn');
+            addAudit('KILL SWITCH ENGAGED');
+          } else {
+            lbl.textContent = 'Pause All';
+            pill.textContent = 'Running';
+            pill.className = 'text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold';
+            toast('Autopilot & trading resumed.', 'success');
+            addAudit('KILL SWITCH RELEASED');
+          }
+          saveState();
+        });
+
+        // Chat
+        document.getElementById('chatForm').addEventListener('submit', e => {
+          e.preventDefault();
+          handleSendPrompt(document.getElementById('chatInput').value);
+        });
+        document.getElementById('chatInput').addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSendPrompt(e.target.value);
+          }
+        });
+        document.getElementById('stopStreamBtn').addEventListener('click', () => {
+          if (abortController) abortController.abort();
+        });
+        document.getElementById('clearChatBtn').addEventListener('click', () => {
+          state.messages = [defaultState.messages[0]];
+          renderChat();
+          saveState();
+        });
+        document.querySelectorAll('.quick-prompt').forEach(btn => {
+          btn.addEventListener('click', () => handleSendPrompt(btn.dataset.quick));
+        });
+
+        // Voice Input
+        document.getElementById('voiceInputBtn').addEventListener('click', async () => {
+          const btn = document.getElementById('voiceInputBtn');
+          if (speechRec) { speechRec.stop(); speechRec = null; btn.classList.remove('bg-rose-600', 'text-white'); return; }
+          const ok = await requestMicAccess();
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            if (ok) toast('Mic connected! Speech-to-text requires Chrome/Edge/Safari.', 'info');
+            return;
+          }
+          speechRec = new SR();
+          speechRec.lang = 'en-US';
+          speechRec.interimResults = false;
+          btn.classList.add('bg-rose-600', 'text-white');
+          speechRec.onresult = ev => {
+            const text = ev.results[0][0].transcript;
+            document.getElementById('chatInput').value = text;
+            handleSendPrompt(text);
+          };
+          speechRec.onerror = ev => {
+            toast(`Voice error: ${ev.error}`, 'error');
+            btn.classList.remove('bg-rose-600', 'text-white');
+            speechRec = null;
+          };
+          speechRec.onend = () => {
+            btn.classList.remove('bg-rose-600', 'text-white');
+            speechRec = null;
+          };
+          try { speechRec.start(); toast('Listening for voice command...', 'info'); } catch (e) { toast('Unable to start speech recognition.', 'error'); }
+        });
+
+        // Nora Call
+        document.getElementById('noraStartBtn').addEventListener('click', startNoraCall);
+        document.getElementById('noraEndBtn').addEventListener('click', endNoraCall);
+        document.getElementById('noraTestVoiceBtn').addEventListener('click', async () => {
+          const prompt = 'Give a 1-sentence live status update on BTC and remind me you are Nora running directly inside TaskPulse Pro.';
+          let reply = '';
+          if (state.keys.gemini) {
+            try {
+              reply = await callGeminiStreaming(prompt, () => {}, new AbortController().signal);
+            } catch (e) { reply = ''; }
+          }
+          if (!reply) {
+            reply = `I'm Nora running directly inside TaskPulse Pro. Bitcoin is currently ${fmtUsd(prices.BTC.usd)} (${prices.BTC.change24h >= 0 ? '+' : ''}${prices.BTC.change24h.toFixed(2)}% 24h).`;
+          }
+          appendNoraLog('Nora', reply);
+          speakNora(reply);
+          toast('Nora Brain responded in-app!', 'success');
+        });
+        document.getElementById('noraMuteBtn').addEventListener('click', async () => {
+          if (!noraMicStream) {
+            noraMuted = false;
+            const ok = await requestMicAccess();
+            if (ok) {
+              document.getElementById('noraMuteBtn').querySelector('span').textContent = 'Mic Live';
+              toast('Microphone connected!', 'success');
+            }
+            return;
+          }
+          noraMuted = !noraMuted;
+          noraMicStream.getAudioTracks().forEach(t => { t.enabled = !noraMuted; });
+          document.getElementById('noraMuteBtn').querySelector('span').textContent = noraMuted ? 'Muted' : 'Mic Live';
+          document.getElementById('noraMicStatusDot').className = noraMuted ? 'w-2 h-2 rounded-full bg-amber-400 shrink-0' : 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+          document.getElementById('noraMicStatusLabel').textContent = noraMuted ? 'Muted' : 'Mic live';
+          if (noraMuted && noraSpeechRec) { try { noraSpeechRec.stop(); } catch (e) {} }
+          else if (!noraMuted && noraActive) { startNoraVoiceLoop(); }
+        });
+        document.getElementById('noraCamBtn').addEventListener('click', async () => {
+          const vid = document.getElementById('noraLocalVideo');
+          const inner = document.getElementById('noraOrbInner');
+          const span = document.getElementById('noraCamBtn').querySelector('span');
+          if (noraCamStream) {
+            noraCamStream.getTracks().forEach(t => t.stop());
+            noraCamStream = null;
+            vid.classList.add('hidden');
+            inner.classList.remove('hidden');
+            span.textContent = 'Cam Off';
+            return;
+          }
+          try {
+            noraCamStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            vid.srcObject = noraCamStream;
+            vid.classList.remove('hidden');
+            inner.classList.add('hidden');
+            span.textContent = 'Cam On';
+          } catch (e) {
+            toast('Camera permission blocked or unavailable.', 'warn');
+          }
+        });
+
+        // Router fallback toggle
+        document.getElementById('autoFallbackToggle').addEventListener('change', e => {
+          state.autoFallback = e.target.checked;
+          saveState();
+        });
+
+        // Crypto controls
+        document.getElementById('tradingModeSelect').addEventListener('change', e => {
+          state.tradingMode = e.target.value;
+          renderCryptoUI();
+          saveState();
+          toast(`Switched to ${state.tradingMode === 'paper' ? 'Paper Trading' : 'Live Exchange Proxy'}`, 'info');
+        });
+        tradeSel.addEventListener('change', () => {
+          state.selectedSymbol = tradeSel.value;
+          renderCryptoUI();
+          updateChartData();
+          saveState();
+        });
+        document.getElementById('tradeUsdInput').addEventListener('input', renderCryptoUI);
+        document.getElementById('sideBuyBtn').addEventListener('click', () => {
+          state.tradeSide = 'BUY';
+          document.getElementById('sideBuyBtn').className = 'py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition';
+          document.getElementById('sideSellBtn').className = 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+          document.getElementById('submitTradeBtn').textContent = 'Execute BUY Order';
+          document.getElementById('submitTradeBtn').className = 'w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition';
+        });
+        document.getElementById('sideSellBtn').addEventListener('click', () => {
+          state.tradeSide = 'SELL';
+          document.getElementById('sideSellBtn').className = 'py-1.5 rounded-lg text-xs font-bold bg-rose-500 text-white transition';
+          document.getElementById('sideBuyBtn').className = 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+          document.getElementById('submitTradeBtn').textContent = 'Execute SELL Order';
+          document.getElementById('submitTradeBtn').className = 'w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm shadow-lg shadow-rose-500/20 transition';
+        });
+        document.querySelectorAll('.pct-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pct = Number(btn.dataset.pct);
+            const val = Math.floor(state.paperCash * pct);
+            document.getElementById('tradeUsdInput').value = val > 0 ? val : 100;
+            renderCryptoUI();
+          });
+        });
+        document.getElementById('submitTradeBtn').addEventListener('click', () => {
+          requestTradeExecution({
+            symbol: state.selectedSymbol,
+            side: state.tradeSide,
+            usdAmount: Number(document.getElementById('tradeUsdInput').value || 0),
+            source: 'Trade Ticket'
+          });
+        });
+        document.getElementById('refreshRatesBtn').addEventListener('click', fetchLivePrices);
+        document.getElementById('aiAnalyzePairBtn').addEventListener('click', () => {
+          switchTab('agent');
+          handleSendPrompt(`Analyze ${state.selectedSymbol} right now with key levels and risk advice.`);
+        });
+        document.getElementById('resetPaperBtn').addEventListener('click', () => {
+          showConfirm({
+            title: 'Reset Paper Account',
+            subtitle: 'This resets demo cash to $25,000',
+            rows: [['Action', 'Clear positions & orders'], ['New Cash Balance', '$25,000.00']],
+            onConfirm: () => {
+              state.paperCash = 25000;
+              state.positions = {};
+              state.orders = [];
+              saveState();
+              renderCryptoUI();
+              toast('Paper account reset to $25,000.', 'success');
+            }
+          });
+        });
+
+        // Tasks & Alerts
+        document.getElementById('taskForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('taskInput');
+          if (!inp.value.trim()) return;
+          state.tasks.unshift({ id: 't-' + Date.now(), text: inp.value.trim(), done: false });
+          inp.value = '';
+          renderTasks();
+          saveState();
+        });
+        document.getElementById('alertForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const price = Number(document.getElementById('alertPrice').value || 0);
+          if (price <= 0) return;
+          state.alerts.unshift({
+            id: 'al-' + Date.now(),
+            symbol: document.getElementById('alertSymbol').value,
+            dir: document.getElementById('alertDir').value,
+            price,
+            active: true
+          });
+          document.getElementById('alertPrice').value = '';
+          renderAlerts();
+          saveState();
+          toast('Price alert created.', 'success');
+        });
+
+        // Studio: Website Builder
+        document.getElementById('generateWebsiteBtn').addEventListener('click', () => {
+          renderBuilderPreview();
+        renderCustomAgents();
+        renderReplyRules();
+        renderModerationQueue();
+          toast('Live website rebuilt!', 'success');
+          addAudit('WEBSITE BUILT: ' + (document.getElementById('builderTitle').value || 'TaskPulse Site'));
+        });
+        document.getElementById('downloadWebsiteBtn').addEventListener('click', () => {
+          const fn = (document.getElementById('builderFileName')?.textContent || 'latest-site.html').split('/').pop();
+          downloadTextFile(fn, state.generatedSiteHtml || buildWebsiteHtml(), 'text/html');
+        });
+        document.getElementById('copyWebsiteHtmlBtn').addEventListener('click', () => safeCopy(state.generatedSiteHtml || buildWebsiteHtml(), 'Website HTML copied'));
+        document.getElementById('saveWebsiteRepoBtn').addEventListener('click', () => {
+          commitFileToGitHub('sites/latest-site.html', state.generatedSiteHtml || buildWebsiteHtml(), 'chore: save generated website from TaskPulse Pro');
+        });
+        ['builderTitle', 'builderSubtitle', 'builderPrompt', 'builderTheme', 'builderCtaText'].forEach(id => {
+          document.getElementById(id).addEventListener('input', renderBuilderPreview);
+          document.getElementById(id).addEventListener('change', renderBuilderPreview);
+        });
+        document.querySelectorAll('.tpl-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.tpl === 'crypto') {
+              document.getElementById('builderTitle').value = 'TaskPulse AI Desk';
+              document.getElementById('builderSubtitle').value = '5-Brain Agent • Nora Live • Crypto Automation';
+              document.getElementById('builderTheme').value = 'emerald';
+            } else if (btn.dataset.tpl === 'booking') {
+              document.getElementById('builderTitle').value = 'Book a Strategy Call';
+              document.getElementById('builderSubtitle').value = 'Instant scheduling • Nora AI voice concierge';
+              document.getElementById('builderTheme').value = 'purple';
+            } else {
+              document.getElementById('builderTitle').value = '@TaskPulsePro';
+              document.getElementById('builderSubtitle').value = 'One link for AI Agents, Crypto Alerts & Live Calls';
+              document.getElementById('builderTheme').value = 'amber';
+            }
+            renderBuilderPreview();
+          });
+        });
+
+        // Studio: Custom AI Agent Builder
+        document.getElementById('createAgentBtn').addEventListener('click', () => {
+          const name = document.getElementById('agentNameInput').value.trim();
+          const prompt = document.getElementById('agentSystemPrompt').value.trim();
+          if (!name || !prompt) { toast('Enter an Agent Name and System Instructions.', 'warn'); return; }
+          const tools = [];
+          if (document.getElementById('agentToolCrypto').checked) tools.push('Crypto Trading');
+          if (document.getElementById('agentToolAutoReply').checked) tools.push('Auto-Reply');
+          if (document.getElementById('agentToolTasks').checked) tools.push('Tasks');
+          if (document.getElementById('agentToolNora').checked) tools.push('Nora Live Voice');
+          state.customAgents.unshift({
+            id: 'ag-' + Date.now(),
+            name,
+            brain: document.getElementById('agentBrainSelect').value,
+            prompt,
+            tools,
+            created: new Date().toLocaleDateString()
+          });
+          document.getElementById('agentNameInput').value = '';
+          document.getElementById('agentSystemPrompt').value = '';
+          renderCustomAgents();
+          saveState();
+          addAudit(`AGENT CREATED: ${name}`);
+          toast(`Agent "${name}" deployed!`, 'success');
+        });
+        document.getElementById('exportAgentsBtn').addEventListener('click', () => {
+          commitFileToGitHub('agents/custom-agents.json', JSON.stringify(state.customAgents, null, 2), 'chore: update custom AI agents from TaskPulse Pro');
+        });
+
+        // Studio: Auto-Reply & Moderation
+        document.getElementById('autoReplyToggle').addEventListener('change', e => {
+          state.autoReplyEnabled = e.target.checked;
+          document.getElementById('autoReplyStateText').textContent = state.autoReplyEnabled ? 'Auto-Queue ON' : 'Paused';
+          document.getElementById('autoReplyStateText').className = state.autoReplyEnabled ? 'text-emerald-300' : 'text-amber-300';
+          saveState();
+        });
+        document.getElementById('replyRuleForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const kw = document.getElementById('ruleKeywordInput').value.trim().toLowerCase();
+          const resp = document.getElementById('ruleResponseInput').value.trim();
+          if (!kw || !resp) return;
+          state.replyRules.unshift({ id: 'rr-' + Date.now(), keyword: kw, response: resp });
+          document.getElementById('ruleKeywordInput').value = '';
+          document.getElementById('ruleResponseInput').value = '';
+          renderReplyRules();
+          saveState();
+          toast('Auto-reply rule added.', 'success');
+        });
+        document.getElementById('draftReplyBtn').addEventListener('click', async () => {
+          const msg = document.getElementById('replyIncoming').value.trim();
+          const sender = document.getElementById('replySender').value.trim() || 'Client';
+          const channel = document.getElementById('replyChannel').value;
+          const tone = document.getElementById('replyTone').value;
+          if (!msg) { toast('Paste an incoming message first.', 'warn'); return; }
+          const out = document.getElementById('replyOutput');
+          out.value = 'Generating auto-reply...';
+          let replyText = '';
+          const matchedRule = state.replyRules.find(r => msg.toLowerCase().includes(r.keyword.toLowerCase()));
+          if (state.keys.gemini) {
+            try {
+              replyText = await callGeminiStreaming(`Draft a ${tone} ${channel} reply to ${sender} (reply text only):\n"${msg}"`, p => { out.value = p; }, new AbortController().signal);
+            } catch (e) { replyText = ''; }
+          }
+          if (!replyText) {
+            replyText = matchedRule
+              ? matchedRule.response
+              : `Thanks ${sender}! Regarding "${msg.slice(0, 52)}${msg.length > 52 ? '...' : ''}" — I'll review this and follow up shortly.`;
+          }
+          out.value = replyText;
+          if (state.autoReplyEnabled) {
+            state.moderationQueue.unshift({
+              id: 'mq-' + Date.now(),
+              sender,
+              channel,
+              incoming: msg,
+              reply: replyText,
+              status: 'pending',
+              time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            renderModerationQueue();
+            saveState();
+            addAudit(`AUTO-REPLY QUEUED: ${sender} (${channel})`);
+            toast('Added to Moderation Queue for approval.', 'info');
+          }
+        });
+        document.getElementById('copyReplyBtn').addEventListener('click', () => safeCopy(document.getElementById('replyOutput').value, 'Reply copied'));
+        document.getElementById('studioDownloadModeratedBtn').addEventListener('click', () => downloadTextFile('auto-replies.json', getModeratedPayload(), 'application/json'));
+        document.getElementById('studioCommitModeratedBtn').addEventListener('click', () => {
+          commitFileToGitHub('moderated/auto-replies.json', getModeratedPayload(), 'chore: save moderated auto-replies from TaskPulse Pro');
+        });
+
+        // GitHub Sync Controls
+        document.getElementById('ghSaveSettingsBtn').addEventListener('click', () => {
+          state.github.repo = document.getElementById('ghRepoInput').value.trim() || 'donblue01/Taskpulse';
+          state.github.branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+          state.github.token = document.getElementById('ghTokenInput').value.trim();
+          saveState();
+          document.getElementById('ghSyncStatus').textContent = state.github.token ? 'Token ready' : 'Not connected';
+          toast('GitHub repository settings saved locally.', 'success');
+        });
+        document.getElementById('ghPushModeratedBtn').addEventListener('click', () => {
+          commitFileToGitHub('moderated/auto-replies.json', getModeratedPayload(), 'chore: save moderated auto-replies from TaskPulse Pro');
+        });
+        document.getElementById('ghPushAgentsBtn').addEventListener('click', () => {
+          commitFileToGitHub('agents/custom-agents.json', JSON.stringify(state.customAgents, null, 2), 'chore: update custom AI agents from TaskPulse Pro');
+        });
+        document.getElementById('ghPushWebsiteBtn').addEventListener('click', () => {
+          commitFileToGitHub('sites/latest-site.html', state.generatedSiteHtml || buildWebsiteHtml(), 'chore: save generated website from TaskPulse Pro');
+        });
+
+        // Keys & Deploy
+        document.getElementById('saveKeysBtn').addEventListener('click', () => {
+          state.keys.gemini = document.getElementById('keyGemini').value.trim();
+          state.keys.openai = document.getElementById('keyOpenAI').value.trim();
+          state.keys.grok = document.getElementById('keyGrok').value.trim();
+          state.keys.nuanceProxy = document.getElementById('urlNuanceProxy').value.trim();
+          state.keys.cryptoProxy = document.getElementById('urlCryptoProxy').value.trim();
+          saveState();
+          renderBrainsGrid();
+          toast('API keys & proxy endpoints saved locally.', 'success');
+        });
+        document.getElementById('clearKeysBtn').addEventListener('click', () => {
+          state.keys = { gemini: '', openai: '', grok: '', nuanceProxy: '', cryptoProxy: '' };
+          syncKeysUI();
+          saveState();
+          renderBrainsGrid();
+          toast('Saved keys cleared.', 'info');
+        });
+        document.querySelectorAll('.copy-snippet-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const el = document.getElementById(btn.dataset.copyTarget);
+            if (el) safeCopy(el.textContent, 'Proxy code copied');
+          });
+        });
+
+        // Confirm Modal
+        document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+        document.getElementById('confirmOkBtn').addEventListener('click', () => {
+          const fn = pendingConfirmAction;
+          closeConfirm();
+          if (typeof fn === 'function') fn();
+        });
+
+        // Initial Renders
+        syncKeysUI();
+        renderBrainPills();
+        renderBrainsGrid();
+        renderChat();
+        renderTasks();
+        renderAlerts();
+        renderAudit();
+        renderBuilderPreview();
+        renderCryptoUI();
+        switchTab(state.activeTab || 'agent');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        fetchLivePrices();
+        setInterval(fetchLivePrices, 45000);
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<!-- Add inside <dict> in ios/App/App/Info.plist (Required for Apple App Store Review) -->
+<key>NSMicrophoneUsageDescription</key>
+<string>TaskPulse Pro uses your microphone for voice commands and Nora Live Call conversations.</string>
+<key>NSCameraUsageDescription</key>
+<string>TaskPulse Pro optionally uses your camera during live face-to-face Nora AI calls.</string>
+<key>NSSpeechRecognitionUsageDescription</key>
+<string>TaskPulse Pro converts your speech to text for hands-free AI agent commands.</string>

@@ -1,0 +1,22 @@
+{
+  "name": "taskpulse-pro-mobile",
+  "version": "1.0.0",
+  "description": "TaskPulse Pro \u2014 5-Brain AI Agent, Nora Live Call & Crypto Trader (Android & iOS)",
+  "private": true,
+  "scripts": {
+    "cap:init": "npx cap init \"TaskPulse Pro\" com.taskpulse.pro --web-dir www",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  }
+}

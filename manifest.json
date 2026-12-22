@@ -1,0 +1,19 @@
+{
+  "name": "TaskPulse Pro",
+  "short_name": "TaskPulse",
+  "description": "5-Brain AI Agent, Nora Live Call, Auto-Reply Engine & Crypto Trading Workspace",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060a13",
+  "theme_color": "#059669",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

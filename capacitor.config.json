@@ -1,0 +1,17 @@
+{
+  "appId": "com.taskpulse.pro",
+  "appName": "TaskPulse Pro",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#060a13",
+      "showSpinner": false
+    }
+  }
+}
