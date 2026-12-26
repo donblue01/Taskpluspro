@@ -1,0 +1,72 @@
+{
+  "name": "fetchdts",
+  "type": "module",
+  "version": "0.2.2",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.0.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "description": "A suite of type utilities for building strongly-typed APIs",
+  "author": {
+    "name": "Daniel Roe",
+    "email": "daniel@roe.dev",
+    "url": "https://roe.dev"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "danielroe/fetchdts"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./compiler": "./dist/compiler.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@antfu/eslint-config": "10.0.0",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "fast-check": "4.11.0",
+    "installed-check": "11.0.0",
+    "knip": "6.49.0",
+    "lint-staged": "17.6.3",
+    "pkg-pr-new": "0.0.95",
+    "simple-git-hooks": "2.14.0",
+    "tsdown": "0.23.7",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,ts,mjs,cjs,json,.*rc}": [
+      "pnpm eslint --fix"
+    ]
+  },
+  "scripts": {
+    "bench": "node bench/instantiations.mjs",
+    "build": "tsdown",
+    "dev": "vitest dev",
+    "lint": "eslint .",
+    "test": "pnpm test:unit && pnpm test:types",
+    "test:unit": "vitest --typecheck",
+    "test:knip": "knip",
+    "test:versions": "installed-check -d --no-workspaces",
+    "test:types": "tsc --noEmit"
+  }
+}
