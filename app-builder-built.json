@@ -1,0 +1,41 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Helix",
+      "hasCanvas": false,
+      "bodyTextLen": 1207,
+      "bodyTextHash": "0276b02d1832ba26ec1edc640c90b9a0bce625d110fba5cea068d222d9e0d233",
+      "bodyTextPrefix": "HELIX Paper desk Live Coinbase BTC-USD $47,713.86 +0.70% 24h Bid",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Helix",
+      "hasCanvas": false,
+      "bodyTextLen": 1133,
+      "bodyTextHash": "39fa17120f68082fecd1330f42816dc6d735682b2a1681e90367bf10a17f84b3",
+      "bodyTextPrefix": "HELIX Paper desk Live Coinbase BTC-USD $47,713.86 +0.70% 24h Bid",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "desktop: body text replaced (similar length, page start changed)",
+    "mobile: body text replaced (similar length, page start changed)"
+  ]
+}
